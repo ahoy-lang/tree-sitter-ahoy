@@ -1,3 +1,7 @@
+; Fallback: every identifier is a variable until a more specific rule below
+; (function, type, property, parameter, constant, ...) overrides it.
+(identifier) @variable
+
 ; Keywords
 [
   "if"
@@ -71,8 +75,6 @@
 (primitive_type) @type.builtin
 
 ; Variables
-(identifier) @variable
-
 (parameter
   name: (identifier) @variable.parameter)
 
