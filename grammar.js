@@ -288,7 +288,7 @@ module.exports = grammar({
 
     // Sum type (`sum Name:`): tagged variants with optional payload fields.
     sum_declaration: $ => seq(
-      alias($.sum_keyword, 'sum'),
+      $.sum_keyword,
       field('name', $.identifier),
       ':',
       field('variants', $.sum_variants),

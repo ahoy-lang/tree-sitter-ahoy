@@ -17,7 +17,6 @@
   "import"
   "struct"
   "enum"
-  "sum"
   "alias"
   "distinct"
   "program"
@@ -103,7 +102,7 @@
   name: (identifier) @type)
 
 (sum_declaration
-  ("sum" @keyword)
+  (sum_keyword) @keyword
   name: (identifier) @type)
 
 (enum_member

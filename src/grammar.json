@@ -1242,13 +1242,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "sum_keyword"
-          },
-          "named": false,
-          "value": "sum"
+          "type": "SYMBOL",
+          "name": "sum_keyword"
         },
         {
           "type": "FIELD",

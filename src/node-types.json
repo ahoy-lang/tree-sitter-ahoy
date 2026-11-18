@@ -3092,6 +3092,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "sum_keyword",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3684,11 +3694,11 @@
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "comment",
@@ -3849,18 +3859,14 @@
   },
   {
     "type": "string",
-    "named": true
+    "named": false
   },
   {
     "type": "string",
-    "named": false
+    "named": true
   },
   {
     "type": "struct",
-    "named": false
-  },
-  {
-    "type": "sum",
     "named": false
   },
   {

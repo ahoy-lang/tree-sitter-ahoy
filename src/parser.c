@@ -10,7 +10,7 @@
 #define STATE_COUNT 1248
 #define LARGE_STATE_COUNT 221
 #define SYMBOL_COUNT 200
-#define ALIAS_COUNT 1
+#define ALIAS_COUNT 0
 #define TOKEN_COUNT 102
 #define EXTERNAL_TOKEN_COUNT 0
 #define FIELD_COUNT 40
@@ -219,7 +219,6 @@ enum ts_symbol_identifiers {
   aux_sym_dict_literal_repeat1 = 197,
   aux_sym_dict_literal_repeat2 = 198,
   aux_sym_typed_object_literal_repeat1 = 199,
-  anon_alias_sym_sum = 200,
 };
 
 static const char * const ts_symbol_names[] = {
@@ -423,7 +422,6 @@ static const char * const ts_symbol_names[] = {
   [aux_sym_dict_literal_repeat1] = "dict_literal_repeat1",
   [aux_sym_dict_literal_repeat2] = "dict_literal_repeat2",
   [aux_sym_typed_object_literal_repeat1] = "typed_object_literal_repeat1",
-  [anon_alias_sym_sum] = "sum",
 };
 
 static const TSSymbol ts_symbol_map[] = {
@@ -627,7 +625,6 @@ static const TSSymbol ts_symbol_map[] = {
   [aux_sym_dict_literal_repeat1] = aux_sym_dict_literal_repeat1,
   [aux_sym_dict_literal_repeat2] = aux_sym_dict_literal_repeat2,
   [aux_sym_typed_object_literal_repeat1] = aux_sym_typed_object_literal_repeat1,
-  [anon_alias_sym_sum] = anon_alias_sym_sum,
 };
 
 static const TSSymbolMetadata ts_symbol_metadata[] = {
@@ -1431,10 +1428,6 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = false,
     .named = false,
   },
-  [anon_alias_sym_sum] = {
-    .visible = true,
-    .named = false,
-  },
 };
 
 enum ts_field_identifiers {
@@ -1971,9 +1964,6 @@ static const TSFieldMapEntry ts_field_map_entries[] = {
 
 static const TSSymbol ts_alias_sequences[PRODUCTION_ID_COUNT][MAX_ALIAS_SEQUENCE_LENGTH] = {
   [0] = {0},
-  [24] = {
-    [0] = anon_alias_sym_sum,
-  },
 };
 
 static const uint16_t ts_non_terminal_alias_map[] = {

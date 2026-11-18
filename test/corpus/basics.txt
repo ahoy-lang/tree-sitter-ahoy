@@ -475,6 +475,7 @@ distinct NodeId: int
         (number)
         (identifier))))
   (sum_declaration
+    (sum_keyword)
     (identifier)
     (sum_variants
       (sum_variant

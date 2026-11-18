@@ -62,7 +62,7 @@
 
 ; Sum types
 (sum_declaration
-  ("sum" @context)
+  (sum_keyword) @context
   name: (identifier) @name) @item
 
 ; Sum variants
