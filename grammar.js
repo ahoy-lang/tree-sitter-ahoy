@@ -20,6 +20,7 @@ module.exports = grammar({
     [$.type, $.expression],
     [$.type, $.expression, $.typed_object_literal],
     [$.block],
+    [$.switch_statement],
   ],
 
   rules: {
@@ -52,6 +53,7 @@ module.exports = grammar({
       $.struct_declaration,
       $.tuple_assignment,
       $.variable_declaration,
+      $.assignment,
       $.if_statement,
       $.switch_statement,
       $.loop_statement,
@@ -116,6 +118,7 @@ module.exports = grammar({
       field('name', $.identifier),
       ':',
       field('type', $.type),
+      optional(seq('=', field('default', $.expression))),
     ),
 
     type: $ => choice(
@@ -170,6 +173,18 @@ module.exports = grammar({
       field('value', $.expression),
     ),
 
+    // Assignment: `x = value`, `obj.field = value`, `arr[i] = value`.
+    assignment: $ => prec.right(seq(
+      field('target', choice(
+        $.identifier,
+        $.member_access,
+        $.array_access,
+        $.dict_access,
+      )),
+      '=',
+      field('value', $.expression),
+    )),
+
     // Constant declaration: `NAME::int= 4` or `NAME:: 4`.
     constant_declaration: $ => seq(
       field('name', $.identifier),
@@ -204,6 +219,7 @@ module.exports = grammar({
         field('name', $.identifier),
         ':',
         field('type', $.type),
+        optional(seq('=', field('default', $.expression))),
       ),
       // Nested type: type smoke_particle: ...
       prec.right(seq(
@@ -310,18 +326,18 @@ module.exports = grammar({
       'if',
       field('condition', $.expression),
       'then',
-      field('consequence', choice($.block, $.call_expression)),
+      field('consequence', choice($.block, $.call_expression, $.assignment, $.return_statement)),
       optional(choice(
         seq(
           'anif',
           field('alternative_condition', $.expression),
           'then',
-          field('alternative', choice($.block, $.call_expression)),
+          field('alternative', choice($.block, $.call_expression, $.assignment, $.return_statement)),
         ),
         seq(
           'else',
           optional('then'),
-          field('alternative', choice($.block, $.call_expression)),
+          field('alternative', choice($.block, $.call_expression, $.assignment, $.return_statement)),
         ),
       )),
     )),
@@ -331,13 +347,22 @@ module.exports = grammar({
       'switch',
       field('value', $.expression),
       choice('then', 'on', ':'),
-      repeat1($.case_statement),
+      repeat(choice(';', '\n')),
+      repeat1(seq(
+        $.case_statement,
+        repeat(choice(';', '\n')),
+      )),
     )),
 
     case_statement: $ => seq(
-      field('pattern', choice($.expression, '_')),
+      optional('on'),
+      field('pattern', choice(
+        $.expression,
+        '_',
+        seq('.', $.identifier),
+      )),
       ':',
-      field('body', choice($.block, $.call_expression)),
+      field('body', choice($.block, $.call_expression, $.assignment, $.return_statement)),
     ),
 
     // Loop statement (multiple variants)
