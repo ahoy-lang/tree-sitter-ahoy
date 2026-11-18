@@ -1,5 +1,31 @@
 [
   {
+    "type": "alias_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "argument_list",
     "named": true,
     "fields": {},
@@ -23,18 +49,110 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
           {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
             "named": true
           }
         ]
       },
       "index": {
         "multiple": false,
-        "required": true,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "start": {
+        "multiple": false,
+        "required": false,
         "types": [
           {
             "type": "expression",
@@ -75,9 +193,59 @@
     }
   },
   {
+    "type": "assert_statement",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "assignment",
     "named": true,
     "fields": {
+      "operator": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "%=",
+            "named": false
+          },
+          {
+            "type": "*=",
+            "named": false
+          },
+          {
+            "type": "+=",
+            "named": false
+          },
+          {
+            "type": "-=",
+            "named": false
+          },
+          {
+            "type": "/=",
+            "named": false
+          },
+          {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "=",
+            "named": false
+          }
+        ]
+      },
       "target": {
         "multiple": false,
         "required": true,
@@ -96,6 +264,14 @@
           },
           {
             "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "sum_keyword",
             "named": true
           }
         ]
@@ -139,6 +315,10 @@
             "named": false
           },
           {
+            "type": "**",
+            "named": false
+          },
+          {
             "type": "+",
             "named": false
           },
@@ -171,27 +351,15 @@
             "named": false
           },
           {
-            "type": "div",
+            "type": "band",
             "named": false
           },
           {
-            "type": "greater_than",
+            "type": "bor",
             "named": false
           },
           {
-            "type": "is",
-            "named": false
-          },
-          {
-            "type": "less_than",
-            "named": false
-          },
-          {
-            "type": "minus",
-            "named": false
-          },
-          {
-            "type": "mod",
+            "type": "bxor",
             "named": false
           },
           {
@@ -199,11 +367,11 @@
             "named": false
           },
           {
-            "type": "plus",
+            "type": "shl",
             "named": false
           },
           {
-            "type": "times",
+            "type": "shr",
             "named": false
           }
         ]
@@ -229,7 +397,27 @@
       "required": false,
       "types": [
         {
+          "type": "alias_declaration",
+          "named": true
+        },
+        {
+          "type": "array_access",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "assert_statement",
+          "named": true
+        },
+        {
           "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
           "named": true
         },
         {
@@ -238,6 +426,22 @@
         },
         {
           "type": "constant_declaration",
+          "named": true
+        },
+        {
+          "type": "defer_statement",
+          "named": true
+        },
+        {
+          "type": "dict_access",
+          "named": true
+        },
+        {
+          "type": "dict_literal",
+          "named": true
+        },
+        {
+          "type": "distinct_declaration",
           "named": true
         },
         {
@@ -265,7 +469,19 @@
           "named": true
         },
         {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
           "type": "loop_statement",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "member_access",
           "named": true
         },
         {
@@ -277,7 +493,27 @@
           "named": true
         },
         {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_call_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_method_call",
+          "named": true
+        },
+        {
+          "type": "program_declaration",
+          "named": true
+        },
+        {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "static_member_access",
           "named": true
         },
         {
@@ -293,11 +529,35 @@
           "named": true
         },
         {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
           "type": "tuple_assignment",
           "named": true
         },
         {
+          "type": "typed_object_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unique_access",
+          "named": true
+        },
+        {
+          "type": "unsafe_statement",
+          "named": true
+        },
+        {
           "type": "variable_declaration",
+          "named": true
+        },
+        {
+          "type": "walrus_declaration",
           "named": true
         },
         {
@@ -338,6 +598,14 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "primitive_type",
+            "named": true
           }
         ]
       }
@@ -354,53 +622,281 @@
     }
   },
   {
+    "type": "case_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "alias_declaration",
+          "named": true
+        },
+        {
+          "type": "array_access",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "assert_statement",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "call_expression",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "constant_declaration",
+          "named": true
+        },
+        {
+          "type": "defer_statement",
+          "named": true
+        },
+        {
+          "type": "dict_access",
+          "named": true
+        },
+        {
+          "type": "dict_literal",
+          "named": true
+        },
+        {
+          "type": "distinct_declaration",
+          "named": true
+        },
+        {
+          "type": "enum_declaration",
+          "named": true
+        },
+        {
+          "type": "f_string",
+          "named": true
+        },
+        {
+          "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "guard_statement",
+          "named": true
+        },
+        {
+          "type": "halt_statement",
+          "named": true
+        },
+        {
+          "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "import_statement",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
+          "type": "loop_statement",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "member_access",
+          "named": true
+        },
+        {
+          "type": "method_call",
+          "named": true
+        },
+        {
+          "type": "next_statement",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_call_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_method_call",
+          "named": true
+        },
+        {
+          "type": "program_declaration",
+          "named": true
+        },
+        {
+          "type": "raw_string",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "static_member_access",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "struct_declaration",
+          "named": true
+        },
+        {
+          "type": "sum_declaration",
+          "named": true
+        },
+        {
+          "type": "switch_statement",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "tuple_assignment",
+          "named": true
+        },
+        {
+          "type": "typed_object_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unique_access",
+          "named": true
+        },
+        {
+          "type": "unsafe_statement",
+          "named": true
+        },
+        {
+          "type": "variable_declaration",
+          "named": true
+        },
+        {
+          "type": "walrus_declaration",
+          "named": true
+        },
+        {
+          "type": "when_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "case_pattern",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "case_value",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "case_statement",
     "named": true,
     "fields": {
-      "body": {
+      "pattern": {
         "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "assignment",
+            "type": "case_pattern",
             "named": true
           },
           {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "return_statement",
+            "type": "discard",
             "named": true
           }
         ]
-      },
-      "pattern": {
-        "multiple": true,
-        "required": true,
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "case_body",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "case_value",
+    "named": true,
+    "fields": {
+      "member": {
+        "multiple": false,
+        "required": false,
         "types": [
-          {
-            "type": ".",
-            "named": false
-          },
-          {
-            "type": "_",
-            "named": false
-          },
-          {
-            "type": "expression",
-            "named": true
-          },
           {
             "type": "identifier",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -440,6 +936,33 @@
     }
   },
   {
+    "type": "defer_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "halt_statement",
+          "named": true
+        },
+        {
+          "type": "next_statement",
+          "named": true
+        },
+        {
+          "type": "return_statement",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "dict_access",
     "named": true,
     "fields": {
@@ -448,11 +971,83 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
           {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
             "named": true
           }
         ]
@@ -462,7 +1057,7 @@
         "required": true,
         "types": [
           {
-            "type": "string",
+            "type": "expression",
             "named": true
           }
         ]
@@ -479,6 +1074,10 @@
       "types": [
         {
           "type": "dict_pair",
+          "named": true
+        },
+        {
+          "type": "object_pair",
           "named": true
         }
       ]
@@ -523,6 +1122,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "distinct_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -580,7 +1205,27 @@
         "required": false,
         "types": [
           {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
             "type": "number",
+            "named": true
+          },
+          {
+            "type": "string",
             "named": true
           }
         ]
@@ -593,7 +1238,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "enum_member",
@@ -643,7 +1288,19 @@
           "named": true
         },
         {
+          "type": "f_string",
+          "named": true
+        },
+        {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
+          "type": "match_expression",
           "named": true
         },
         {
@@ -655,11 +1312,11 @@
           "named": true
         },
         {
-          "type": "number",
+          "type": "null",
           "named": true
         },
         {
-          "type": "object_literal",
+          "type": "number",
           "named": true
         },
         {
@@ -667,7 +1324,27 @@
           "named": true
         },
         {
+          "type": "pipe_call_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_method_call",
+          "named": true
+        },
+        {
+          "type": "raw_string",
+          "named": true
+        },
+        {
+          "type": "static_member_access",
+          "named": true
+        },
+        {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "switch_statement",
           "named": true
         },
         {
@@ -680,6 +1357,10 @@
         },
         {
           "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unique_access",
           "named": true
         }
       ]
@@ -749,7 +1430,7 @@
         "required": false,
         "types": [
           {
-            "type": "identifier",
+            "type": "type",
             "named": true
           }
         ]
@@ -839,7 +1520,7 @@
         "required": true,
         "types": [
           {
-            "type": "expression",
+            "type": "block",
             "named": true
           }
         ]
@@ -855,6 +1536,10 @@
       "required": true,
       "types": [
         {
+          "type": "discard",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         }
@@ -866,11 +1551,31 @@
     "named": true,
     "fields": {
       "alternative": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
+            "type": "alias_declaration",
+            "named": true
+          },
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assert_statement",
+            "named": true
+          },
+          {
             "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
             "named": true
           },
           {
@@ -882,23 +1587,149 @@
             "named": true
           },
           {
+            "type": "constant_declaration",
+            "named": true
+          },
+          {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "distinct_declaration",
+            "named": true
+          },
+          {
+            "type": "enum_declaration",
+            "named": true
+          },
+          {
+            "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "guard_statement",
+            "named": true
+          },
+          {
+            "type": "halt_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "program_declaration",
+            "named": true
+          },
+          {
             "type": "return_statement",
             "named": true
-          }
-        ]
-      },
-      "alternative_condition": {
-        "multiple": false,
-        "required": false,
-        "types": [
+          },
           {
-            "type": "expression",
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "struct_declaration",
+            "named": true
+          },
+          {
+            "type": "sum_declaration",
+            "named": true
+          },
+          {
+            "type": "switch_statement",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_assignment",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "unique_access",
+            "named": true
+          },
+          {
+            "type": "unsafe_statement",
+            "named": true
+          },
+          {
+            "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "walrus_declaration",
+            "named": true
+          },
+          {
+            "type": "when_statement",
             "named": true
           }
         ]
       },
       "condition": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
@@ -908,11 +1739,31 @@
         ]
       },
       "consequence": {
-        "multiple": false,
-        "required": true,
+        "multiple": true,
+        "required": false,
         "types": [
           {
+            "type": "alias_declaration",
+            "named": true
+          },
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assert_statement",
+            "named": true
+          },
+          {
             "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
             "named": true
           },
           {
@@ -924,7 +1775,143 @@
             "named": true
           },
           {
+            "type": "constant_declaration",
+            "named": true
+          },
+          {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "distinct_declaration",
+            "named": true
+          },
+          {
+            "type": "enum_declaration",
+            "named": true
+          },
+          {
+            "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "guard_statement",
+            "named": true
+          },
+          {
+            "type": "halt_statement",
+            "named": true
+          },
+          {
+            "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "program_declaration",
+            "named": true
+          },
+          {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "struct_declaration",
+            "named": true
+          },
+          {
+            "type": "sum_declaration",
+            "named": true
+          },
+          {
+            "type": "switch_statement",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_assignment",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "unique_access",
+            "named": true
+          },
+          {
+            "type": "unsafe_statement",
+            "named": true
+          },
+          {
+            "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "walrus_declaration",
+            "named": true
+          },
+          {
+            "type": "when_statement",
             "named": true
           }
         ]
@@ -935,6 +1922,16 @@
     "type": "import_statement",
     "named": true,
     "fields": {
+      "namespace": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
       "path": {
         "multiple": false,
         "required": true,
@@ -945,6 +1942,32 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "lambda_expression",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "parameter",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1044,6 +2067,46 @@
     }
   },
   {
+    "type": "match_expression",
+    "named": true,
+    "fields": {
+      "left": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "operator": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "is",
+            "named": false
+          },
+          {
+            "type": "not",
+            "named": false
+          }
+        ]
+      },
+      "right": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression_list",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "member_access",
     "named": true,
     "fields": {
@@ -1052,8 +2115,16 @@
         "required": true,
         "types": [
           {
+            "type": "any",
+            "named": false
+          },
+          {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "type",
+            "named": false
           }
         ]
       },
@@ -1062,7 +2133,35 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
             "named": true
           },
           {
@@ -1071,6 +2170,46 @@
           },
           {
             "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
             "named": true
           }
         ]
@@ -1096,7 +2235,35 @@
         "required": true,
         "types": [
           {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
             "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
             "named": true
           },
           {
@@ -1109,6 +2276,42 @@
           },
           {
             "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
             "named": true
           }
         ]
@@ -1126,24 +2329,9 @@
     }
   },
   {
-    "type": "number",
+    "type": "next_statement",
     "named": true,
     "fields": {}
-  },
-  {
-    "type": "object_literal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "object_pair",
-          "named": true
-        }
-      ]
-    }
   },
   {
     "type": "object_pair",
@@ -1197,7 +2385,7 @@
       },
       "type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -1232,6 +2420,211 @@
       "types": [
         {
           "type": "expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "pipe_argument_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "char",
+          "named": true
+        },
+        {
+          "type": "dict_literal",
+          "named": true
+        },
+        {
+          "type": "f_string",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "raw_string",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "typed_object_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unique_access",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "pipe_call_expression",
+    "named": true,
+    "fields": {
+      "function": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "pipe_argument_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "pipe_method_call",
+    "named": true,
+    "fields": {
+      "method": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "pipe_argument_list",
           "named": true
         }
       ]
@@ -1286,7 +2679,7 @@
         "required": false,
         "types": [
           {
-            "type": "expression",
+            "type": "expression_list",
             "named": true
           }
         ]
@@ -1318,7 +2711,27 @@
       "required": false,
       "types": [
         {
+          "type": "alias_declaration",
+          "named": true
+        },
+        {
+          "type": "array_access",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "assert_statement",
+          "named": true
+        },
+        {
           "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
           "named": true
         },
         {
@@ -1327,6 +2740,22 @@
         },
         {
           "type": "constant_declaration",
+          "named": true
+        },
+        {
+          "type": "defer_statement",
+          "named": true
+        },
+        {
+          "type": "dict_access",
+          "named": true
+        },
+        {
+          "type": "dict_literal",
+          "named": true
+        },
+        {
+          "type": "distinct_declaration",
           "named": true
         },
         {
@@ -1354,7 +2783,19 @@
           "named": true
         },
         {
+          "type": "lambda_expression",
+          "named": true
+        },
+        {
           "type": "loop_statement",
+          "named": true
+        },
+        {
+          "type": "match_expression",
+          "named": true
+        },
+        {
+          "type": "member_access",
           "named": true
         },
         {
@@ -1366,11 +2807,27 @@
           "named": true
         },
         {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_call_expression",
+          "named": true
+        },
+        {
+          "type": "pipe_method_call",
+          "named": true
+        },
+        {
           "type": "program_declaration",
           "named": true
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "static_member_access",
           "named": true
         },
         {
@@ -1386,11 +2843,35 @@
           "named": true
         },
         {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
           "type": "tuple_assignment",
           "named": true
         },
         {
+          "type": "typed_object_literal",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
+          "named": true
+        },
+        {
+          "type": "unique_access",
+          "named": true
+        },
+        {
+          "type": "unsafe_statement",
+          "named": true
+        },
+        {
           "type": "variable_declaration",
+          "named": true
+        },
+        {
+          "type": "walrus_declaration",
           "named": true
         },
         {
@@ -1401,12 +2882,114 @@
     }
   },
   {
+    "type": "static_member_access",
+    "named": true,
+    "fields": {
+      "member": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "struct_body",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "struct_field",
@@ -1431,7 +3014,7 @@
       },
       "name": {
         "multiple": false,
-        "required": false,
+        "required": true,
         "types": [
           {
             "type": "identifier",
@@ -1462,6 +3045,14 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "primitive_type",
+            "named": true
+          },
+          {
+            "type": "type",
+            "named": false
           }
         ]
       },
@@ -1475,16 +3066,6 @@
           }
         ]
       }
-    },
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "struct_body",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -1529,7 +3110,7 @@
       },
       "type": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type",
@@ -1571,7 +3152,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "sum_variant",
@@ -1666,6 +3247,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "type_list",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1702,6 +3293,21 @@
         },
         {
           "type": "primitive_type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "type_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
           "named": true
         }
       ]
@@ -1752,7 +3358,19 @@
         "required": true,
         "types": [
           {
+            "type": "&",
+            "named": false
+          },
+          {
             "type": "-",
+            "named": false
+          },
+          {
+            "type": "^",
+            "named": false
+          },
+          {
+            "type": "bnot",
             "named": false
           },
           {
@@ -1761,6 +3379,37 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "unique_access",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "unsafe_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "block",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1783,6 +3432,32 @@
         "types": [
           {
             "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "walrus_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -1836,7 +3511,7 @@
     }
   },
   {
-    "type": "\n",
+    "type": "#",
     "named": false
   },
   {
@@ -1845,6 +3520,14 @@
   },
   {
     "type": "%",
+    "named": false
+  },
+  {
+    "type": "%=",
+    "named": false
+  },
+  {
+    "type": "&",
     "named": false
   },
   {
@@ -1860,7 +3543,19 @@
     "named": false
   },
   {
+    "type": "**",
+    "named": false
+  },
+  {
+    "type": "*=",
+    "named": false
+  },
+  {
     "type": "+",
+    "named": false
+  },
+  {
+    "type": "+=",
     "named": false
   },
   {
@@ -1869,6 +3564,10 @@
   },
   {
     "type": "-",
+    "named": false
+  },
+  {
+    "type": "-=",
     "named": false
   },
   {
@@ -1884,6 +3583,10 @@
     "named": false
   },
   {
+    "type": "/=",
+    "named": false
+  },
+  {
     "type": ":",
     "named": false
   },
@@ -1892,7 +3595,7 @@
     "named": false
   },
   {
-    "type": ";",
+    "type": ":=",
     "named": false
   },
   {
@@ -1932,15 +3635,15 @@
     "named": false
   },
   {
-    "type": "_",
+    "type": "^",
+    "named": false
+  },
+  {
+    "type": "alias",
     "named": false
   },
   {
     "type": "and",
-    "named": false
-  },
-  {
-    "type": "anif",
     "named": false
   },
   {
@@ -1952,7 +3655,23 @@
     "named": false
   },
   {
+    "type": "assert",
+    "named": false
+  },
+  {
+    "type": "band",
+    "named": false
+  },
+  {
+    "type": "bnot",
+    "named": false
+  },
+  {
     "type": "bool",
+    "named": false
+  },
+  {
+    "type": "bor",
     "named": false
   },
   {
@@ -1960,7 +3679,7 @@
     "named": false
   },
   {
-    "type": "buffer_int",
+    "type": "bxor",
     "named": false
   },
   {
@@ -1972,20 +3691,28 @@
     "named": true
   },
   {
-    "type": "color",
-    "named": false
-  },
-  {
     "type": "comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "continue",
+    "named": false
+  },
+  {
+    "type": "defer",
+    "named": false
   },
   {
     "type": "dict",
     "named": false
   },
   {
-    "type": "div",
+    "type": "discard",
+    "named": true
+  },
+  {
+    "type": "distinct",
     "named": false
   },
   {
@@ -1994,6 +3721,10 @@
   },
   {
     "type": "double",
+    "named": false
+  },
+  {
+    "type": "elif",
     "named": false
   },
   {
@@ -2009,8 +3740,8 @@
     "named": false
   },
   {
-    "type": "f32",
-    "named": false
+    "type": "f_string",
+    "named": true
   },
   {
     "type": "false",
@@ -2025,32 +3756,12 @@
     "named": false
   },
   {
-    "type": "greater_than",
-    "named": false
-  },
-  {
     "type": "guard",
     "named": false
   },
   {
     "type": "halt_statement",
     "named": true
-  },
-  {
-    "type": "i16",
-    "named": false
-  },
-  {
-    "type": "i32",
-    "named": false
-  },
-  {
-    "type": "i64",
-    "named": false
-  },
-  {
-    "type": "i8",
-    "named": false
   },
   {
     "type": "identifier",
@@ -2081,15 +3792,7 @@
     "named": false
   },
   {
-    "type": "job",
-    "named": false
-  },
-  {
     "type": "json",
-    "named": false
-  },
-  {
-    "type": "less_than",
     "named": false
   },
   {
@@ -2097,20 +3800,24 @@
     "named": false
   },
   {
-    "type": "minus",
+    "type": "mutable",
     "named": false
   },
   {
-    "type": "mod",
+    "type": "next",
     "named": false
-  },
-  {
-    "type": "next_statement",
-    "named": true
   },
   {
     "type": "not",
     "named": false
+  },
+  {
+    "type": "null",
+    "named": true
+  },
+  {
+    "type": "number",
+    "named": true
   },
   {
     "type": "on",
@@ -2121,32 +3828,32 @@
     "named": false
   },
   {
-    "type": "plus",
-    "named": false
-  },
-  {
-    "type": "pool",
-    "named": false
-  },
-  {
     "type": "program",
     "named": false
   },
   {
     "type": "raw_string",
-    "named": false
+    "named": true
   },
   {
     "type": "return",
     "named": false
   },
   {
-    "type": "string",
+    "type": "shl",
+    "named": false
+  },
+  {
+    "type": "shr",
     "named": false
   },
   {
     "type": "string",
     "named": true
+  },
+  {
+    "type": "string",
+    "named": false
   },
   {
     "type": "struct",
@@ -2157,19 +3864,15 @@
     "named": false
   },
   {
+    "type": "sum_keyword",
+    "named": true
+  },
+  {
     "type": "switch",
     "named": false
   },
   {
     "type": "then",
-    "named": false
-  },
-  {
-    "type": "till",
-    "named": false
-  },
-  {
-    "type": "times",
     "named": false
   },
   {
@@ -2185,23 +3888,11 @@
     "named": false
   },
   {
-    "type": "u16",
+    "type": "unsafe",
     "named": false
   },
   {
-    "type": "u32",
-    "named": false
-  },
-  {
-    "type": "u64",
-    "named": false
-  },
-  {
-    "type": "u8",
-    "named": false
-  },
-  {
-    "type": "vector2",
+    "type": "until",
     "named": false
   },
   {
@@ -2210,6 +3901,10 @@
   },
   {
     "type": "when",
+    "named": false
+  },
+  {
+    "type": "while",
     "named": false
   },
   {

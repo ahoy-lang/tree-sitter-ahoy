@@ -16,7 +16,7 @@
 ; Receiver methods: `@ (recv Type) name |...| ret:`
 (function_declaration
   "@" @context
-  receiver_type: (identifier) @context
+  receiver_type: (type) @context
   name: (identifier) @name
   return_type: (return_types)? @context) @item
 
@@ -34,6 +34,15 @@
 (constant_declaration
   name: (identifier) @name
   "::" @context
+  type: (type)? @context) @item
+
+; Alias and distinct declarations
+(alias_declaration
+  name: (identifier) @name
+  type: (type)? @context) @item
+
+(distinct_declaration
+  name: (identifier) @name
   type: (type)? @context) @item
 
 ; Structs

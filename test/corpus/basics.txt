@@ -1,17 +1,37 @@
 ================================================================================
-Simple variable declarations
+Program, imports, variables
 ================================================================================
 
-x: 42
+program demo
+import "engine.h"
+import raylib "raylib.h"
+WORLD_W:: float = 1500.0
+x: int = 42
 name: "Ahoy"
-active: true
 ratio: 1.5
+flag: true
+nothing: null
 
 --------------------------------------------------------------------------------
 
 (source_file
+  (program_declaration
+    (identifier))
+  (import_statement
+    (string))
+  (import_statement
+    (identifier)
+    (string))
+  (constant_declaration
+    (identifier)
+    (type
+      (primitive_type))
+    (expression
+      (number)))
   (variable_declaration
     (identifier)
+    (type
+      (primitive_type))
     (expression
       (number)))
   (variable_declaration
@@ -21,64 +41,33 @@ ratio: 1.5
   (variable_declaration
     (identifier)
     (expression
+      (number)))
+  (variable_declaration
+    (identifier)
+    (expression
       (boolean)))
   (variable_declaration
     (identifier)
     (expression
-      (number))))
+      (null))))
 
 ================================================================================
-Typed variable declaration
-================================================================================
-
-x: int = 42
-point: Vector2 = Vector2{x: 1.0, y: 2.0}
-names: array[string] = ["a", "b"]
-
---------------------------------------------------------------------------------
-
-(source_file
-  (variable_declaration
-    (identifier)
-    (type)
-    (expression
-      (number)))
-  (variable_declaration
-    (identifier)
-    (type
-      (identifier))
-    (expression
-      (typed_object_literal
-        (identifier)
-        (object_pair
-          (identifier)
-          (expression
-            (number)))
-        (object_pair
-          (identifier)
-          (expression
-            (number))))))
-  (variable_declaration
-    (identifier)
-    (type
-      (array_type
-        (type)))
-    (expression
-      (array_literal
-        (expression
-          (string))
-        (expression
-          (string))))))
-
-================================================================================
-Function declaration
+Functions and methods
 ================================================================================
 
 @ factorial |n:int| int:
-	if n <= 1 then
-		return 1
-	$
-	return n * factorial|n - 1|
+	if n <= 1 then return 1 $
+	return n * factorial(n - 1)
+$
+
+@ (n Node) move_to |x:float, y:float| Node:
+	n.x = x
+	n.y = y
+	return n
+$
+
+@ Point.make |x:float, y:float| Point:
+	return Point{x: x, y: y}
 $
 
 --------------------------------------------------------------------------------
@@ -89,10 +78,12 @@ $
     (parameter_list
       (parameter
         (identifier)
-        (type)))
+        (type
+          (primitive_type))))
     (return_types
-      (type))
-    (function_body
+      (type
+        (primitive_type)))
+    (block
       (if_statement
         (expression
           (binary_expression
@@ -100,13 +91,13 @@ $
               (identifier))
             (expression
               (number))))
-        (if_body
+        (block
           (return_statement
-            (expression_list_or_single
+            (expression_list
               (expression
                 (number))))))
       (return_statement
-        (expression_list_or_single
+        (expression_list
           (expression
             (binary_expression
               (expression
@@ -120,56 +111,92 @@ $
                         (expression
                           (identifier))
                         (expression
-                          (number))))))))))))))
-
-================================================================================
-A method with a receiver
-================================================================================
-
-@ (n Node) moved |dx:float| Node:
-	n.x = n.x + dx
-	return n
-$
-
---------------------------------------------------------------------------------
-
-(source_file
+                          (number)))))))))))))
   (function_declaration
-    (method_receiver
-      (identifier)
+    (identifier)
+    (type
       (identifier))
     (identifier)
     (parameter_list
       (parameter
         (identifier)
-        (type)))
+        (type
+          (primitive_type)))
+      (parameter
+        (identifier)
+        (type
+          (primitive_type))))
     (return_types
       (type
         (identifier)))
-    (function_body
+    (block
       (assignment
         (member_access
           (identifier)
           (identifier))
         (expression
-          (binary_expression
-            (expression
-              (member_access
-                (identifier)
-                (identifier)))
-            (expression
-              (identifier)))))
+          (identifier)))
+      (assignment
+        (member_access
+          (identifier)
+          (identifier))
+        (expression
+          (identifier)))
       (return_statement
-        (expression_list_or_single
+        (expression_list
+          (expression
+            (identifier))))))
+  (function_declaration
+    (identifier)
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type
+          (primitive_type)))
+      (parameter
+        (identifier)
+        (type
+          (primitive_type))))
+    (return_types
+      (type
+        (identifier)))
+    (block
+      (return_statement
+        (expression_list
+          (expression
+            (identifier))))
+      (dict_literal
+        (object_pair
+          (identifier)
+          (expression
+            (identifier)))
+        (object_pair
+          (identifier)
           (expression
             (identifier)))))))
 
 ================================================================================
-Loop with range
+Loops
 ================================================================================
 
-loop i:0 to 3 do
-	print|"iteration"|
+loop i:0 to 10 do
+	print(i)
+$
+loop while moving do
+	tick()
+$
+loop until done do
+	tick()
+$
+loop i in items do
+	print(i)
+$
+loop k, v in table do
+	print(k, v)
+$
+loop forever do
+	halt
 $
 
 --------------------------------------------------------------------------------
@@ -181,7 +208,119 @@ $
       (number))
     (expression
       (number))
-    (loop_body
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))))))
+  (loop_statement
+    (expression
+      (identifier))
+    (block
+      (call_expression
+        (identifier))))
+  (loop_statement
+    (expression
+      (identifier))
+    (block
+      (call_expression
+        (identifier))))
+  (loop_statement
+    (identifier)
+    (expression
+      (identifier))
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))))))
+  (loop_statement
+    (identifier)
+    (identifier)
+    (expression
+      (identifier))
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))
+          (expression
+            (identifier))))))
+  (loop_statement
+    (identifier)
+    (block
+      (halt_statement))))
+
+================================================================================
+Conditionals and guards
+================================================================================
+
+if a then
+	foo()
+elif b then
+	bar()
+else
+	baz()
+$
+if empty then
+$
+else
+	work()
+$
+guard count > 0 else return 0 $
+when DEBUG then
+	ahoy("debug")
+$
+else
+	ahoy("release")
+$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (expression
+      (identifier))
+    (call_expression
+      (identifier))
+    (expression
+      (identifier))
+    (call_expression
+      (identifier))
+    (call_expression
+      (identifier)))
+  (if_statement
+    (expression
+      (identifier))
+    (block)
+    (block
+      (call_expression
+        (identifier))))
+  (guard_statement
+    (expression
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (number))))
+    (block
+      (return_statement
+        (expression_list
+          (expression
+            (number))))))
+  (when_statement
+    (expression
+      (identifier))
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (string)))))
+    (block
       (call_expression
         (identifier)
         (argument_list
@@ -189,12 +328,19 @@ $
             (string)))))))
 
 ================================================================================
-Array operations
+Switch statements
 ================================================================================
 
-numbers: [10, 20, 30]
-first: numbers[0]
-numbers[0] = 5
+kind: switch n.kind:
+	on 1: "circle"
+	on 2, 3: "line"
+	on NodeKind.text: n.text
+	_: "other"
+$
+switch command:
+	on .UP: move(0, -1)
+	_: halt
+$
 
 --------------------------------------------------------------------------------
 
@@ -202,101 +348,91 @@ numbers[0] = 5
   (variable_declaration
     (identifier)
     (expression
-      (array_literal
+      (switch_statement
         (expression
-          (number))
-        (expression
-          (number))
-        (expression
-          (number)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (array_access
-        (identifier)
-        (expression
-          (number)))))
-  (assignment
-    (array_access
-      (identifier)
-      (expression
-        (number)))
-    (expression
-      (number))))
-
-================================================================================
-Dictionary operations
-================================================================================
-
-person: dict<string,string> = <"name": "Alice">
-count: int = 1
-
---------------------------------------------------------------------------------
-
-(source_file
-  (variable_declaration
-    name: (identifier)
-    type: (type
-      (dict_type
-        (type)
-        (type)))
-    value: (expression
-      (dict_literal
-        (dict_pair
-          key: (string)
-          value: (expression
+          (member_access
+            (identifier)
+            (identifier)))
+        (case_statement
+          (case_pattern
+            (case_value
+              (expression
+                (number))))
+          (case_body
+            (string)))
+        (case_statement
+          (case_pattern
+            (case_value
+              (expression
+                (number)))
+            (case_value
+              (expression
+                (number))))
+          (case_body
+            (string)))
+        (case_statement
+          (case_pattern
+            (case_value
+              (expression
+                (member_access
+                  (identifier)
+                  (identifier)))))
+          (case_body
+            (member_access
+              (identifier)
+              (identifier))))
+        (case_statement
+          (discard)
+          (case_body
             (string))))))
-  (variable_declaration
-    name: (identifier)
-    type: (type)
-    value: (expression
-      (number))))
-
-================================================================================
-Calls
-================================================================================
-
-print|"hello"|
-count: now||
-total: add|1, 2|
-
---------------------------------------------------------------------------------
-
-(source_file
-  (call_expression
-    (identifier)
-    (argument_list
-      (expression
-        (string))))
-  (variable_declaration
-    (identifier)
+  (switch_statement
     (expression
-      (call_expression
-        (identifier))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (call_expression
-        (identifier)
-        (argument_list
-          (expression
-            (number))
-          (expression
-            (number)))))))
+      (identifier))
+    (case_statement
+      (case_pattern
+        (case_value
+          (identifier)))
+      (case_body
+        (call_expression
+          (identifier)
+          (argument_list
+            (expression
+              (number))
+            (expression
+              (unary_expression
+                (expression
+                  (number))))))))
+    (case_statement
+      (discard)
+      (case_body
+        (halt_statement)))))
 
 ================================================================================
-Struct and enum
+Structs, enums, sums, aliases
 ================================================================================
 
-struct Point:
-	x: float = 0.0
-	y: float = 0.0
+struct player:
+	name: string
+	age: int
+	#hand_size:int = 5
+	type smoke_particle:
+	active: bool
 $
 
-enum:int NodeKind:
-	0 plain
-	1 sprite
+enum:int Suit:
+	0 hearts
+	1 diamonds
+	2 clubs:mutable
 $
+
+sum Collider:
+	None
+	Sphere|radius: float|
+	Capsule|radius: float, height: float|
+$
+
+alias distance: float
+distinct NodeId: int
 
 --------------------------------------------------------------------------------
 
@@ -306,16 +442,27 @@ $
     (struct_body
       (struct_field
         (identifier)
-        (type)
-        (default_value
-          (number)))
+        (type
+          (primitive_type)))
       (struct_field
         (identifier)
-        (type)
-        (default_value
-          (number)))))
+        (type
+          (primitive_type)))
+      (struct_field
+        (identifier)
+        (type
+          (primitive_type))
+        (expression
+          (number)))
+      (struct_field
+        (identifier))
+      (struct_field
+        (identifier)
+        (type
+          (primitive_type)))))
   (enum_declaration
-    (type)
+    (type
+      (primitive_type))
     (identifier)
     (enum_members
       (enum_member
@@ -323,182 +470,123 @@ $
         (identifier))
       (enum_member
         (number)
-        (identifier)))))
-
-================================================================================
-Switch statement
-================================================================================
-
-switch kind:
-	on 0:
-		print|"plain"|
-	on 1:
-		print|"sprite"|
-		print|"second"|
-	_:
-		print|"other"|
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (switch_statement
-    (expression
-      (identifier))
-    (switch_body
-      (case_statement
-        (expression
-          (number))
-        (expression
-          (call_expression
-            (identifier)
-            (argument_list
-              (expression
-                (string))))))
-      (case_statement
-        (expression
-          (number))
-        (call_expression
-          (identifier)
-          (argument_list
-            (expression
-              (string))))
-        (call_expression
-          (identifier)
-          (argument_list
-            (expression
-              (string)))))
-      (case_statement
-        (identifier_or_discard)
-        (expression
-          (call_expression
-            (identifier)
-            (argument_list
-              (expression
-                (string)))))))))
-
-================================================================================
-Tuple assignment
-================================================================================
-
-left, right :(int, int) = swap|1, 2|
-one, two : pair||
-
---------------------------------------------------------------------------------
-
-(source_file
-  (tuple_assignment
-    (identifier_list
-      (identifier_or_discard
         (identifier))
-      (identifier_or_discard
-        (identifier)))
-    (type_list
-      (type)
-      (type))
-    (tuple_values
-      (expression
-        (call_expression
+      (enum_member
+        (number)
+        (identifier))))
+  (sum_declaration
+    (identifier)
+    (sum_variants
+      (sum_variant
+        (identifier))
+      (sum_variant
+        (identifier)
+        (sum_field
           (identifier)
-          (argument_list
+          (type
+            (primitive_type))))
+      (sum_variant
+        (identifier)
+        (sum_field
+          (identifier)
+          (type
+            (primitive_type)))
+        (sum_field
+          (identifier)
+          (type
+            (primitive_type))))))
+  (alias_declaration
+    (identifier)
+    (type
+      (primitive_type)))
+  (distinct_declaration
+    (identifier)
+    (type
+      (primitive_type))))
+
+================================================================================
+Expressions
+================================================================================
+
+x: not flag
+y: a is not b
+z: a is b, c
+p: 2 ** 3 ** 2
+bits: (value shl 2) bor 1
+negative: -value
+ref: &handler
+deref: ^ptr
+names: ["a", "b"]
+table: <"a": 1, "b": 2>
+object: {one: 1, two: 2}
+building: Signal{name: "ready", handler: &on_ready}
+text: f"count is {count}"
+raw: `raw text`
+item: nodes[i].parent
+chain: nodes[i].name.strip()
+cast: int(1.5) + float(3)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (expression
+      (unary_expression
+        (expression
+          (identifier)))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (match_expression
+        (expression
+          (identifier))
+        (expression_list
+          (expression
+            (unary_expression
+              (expression
+                (identifier))))))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (match_expression
+        (expression
+          (identifier))
+        (expression_list
+          (expression
+            (identifier))
+          (expression
+            (identifier))))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (number))
+        (expression
+          (binary_expression
             (expression
               (number))
             (expression
               (number)))))))
-  (tuple_assignment
-    (identifier_list
-      (identifier_or_discard
-        (identifier))
-      (identifier_or_discard
-        (identifier)))
-    (tuple_values
-      (expression
-        (call_expression
-          (identifier))))))
-
-================================================================================
-Operators
-================================================================================
-
-sum: a + b
-diff: a - b
-product: a * b
-ratio: a / b
-is_set: a is not b
-both: a and b
-either: a or b
-maybe: a ?? b : c
-not_a: not a
-
---------------------------------------------------------------------------------
-
-(source_file
   (variable_declaration
     (identifier)
     (expression
       (binary_expression
         (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (unary_expression
+          (parenthesized_expression
             (expression
-              (identifier)))))))
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number))))))
+        (expression
+          (number)))))
   (variable_declaration
     (identifier)
     (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (binary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier)))))
-  (variable_declaration
-    (identifier)
-    (expression
-      (ternary_expression
-        (expression
-          (identifier))
-        (expression
-          (identifier))
+      (unary_expression
         (expression
           (identifier)))))
   (variable_declaration
@@ -506,239 +594,148 @@ not_a: not a
     (expression
       (unary_expression
         (expression
-          (identifier))))))
-
-================================================================================
-Import statement
-================================================================================
-
-import "stdio.h"
-
---------------------------------------------------------------------------------
-
-(source_file
-  (import_statement
-    (string)))
-
-================================================================================
-When statement
-================================================================================
-
-when DEBUG then
-	print|"Debug mode"|
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (when_statement
-    (identifier)
-    (when_body
-      (call_expression
-        (identifier)
-        (argument_list
-          (expression
-            (string)))))))
-
-================================================================================
-Comments
-================================================================================
-
-? This is a comment
-# and so is this
-x: 42
-
---------------------------------------------------------------------------------
-
-(source_file
-  (comment)
-  (comment)
+          (identifier)))))
   (variable_declaration
     (identifier)
     (expression
-      (number))))
-
-================================================================================
-F strings
-================================================================================
-
-text: f"value {x} and {y + 1}"
-
---------------------------------------------------------------------------------
-
-(source_file
+      (unary_expression
+        (expression
+          (identifier)))))
   (variable_declaration
     (identifier)
     (expression
-      (f_string))))
-
-================================================================================
-Pass-through check
-================================================================================
-
-@ main ||:
-	id: 0
-	if id >= 0 pass else return $
-	print|"kept"|
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
+      (array_literal
+        (expression
+          (string))
+        (expression
+          (string)))))
+  (variable_declaration
     (identifier)
-    (function_body
-      (variable_declaration
-        (identifier)
-        (expression
-          (number)))
-      (if_statement
-        (expression
-          (binary_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))
-        (if_body
-          (return_statement)))
-      (call_expression
-        (identifier)
-        (argument_list
+    (expression
+      (dict_literal
+        (dict_pair
+          (string)
           (expression
-            (string)))))))
-
-================================================================================
-Guard clause
-================================================================================
-
-@ main ||:
-	id: 0
-	guard id >= 0 else return $
-	print|"kept"|
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
-    (identifier)
-    (function_body
-      (variable_declaration
-        (identifier)
-        (expression
-          (number)))
-      (if_statement
-        (expression
-          (binary_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))
-        (if_body
-          (return_statement)))
-      (call_expression
-        (identifier)
-        (argument_list
+            (number)))
+        (dict_pair
+          (string)
           (expression
-            (string)))))))
-
-================================================================================
-Switch expression
-================================================================================
-
-@ f |y:int| int:
-	x: int = switch y:
-		on 0: 10
-		on 1: 20
-		_: 30
-	$
-$
-
-@ g |y:int| int:
-	return switch y:
-		on 0: 10
-		_: 30
-	$
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
+            (number))))))
+  (variable_declaration
     (identifier)
-    (parameter_list
-      (parameter
-        (identifier)
-        (type)))
-    (return_types
-      (type))
-    (function_body
-      (variable_declaration
-        (identifier)
-        (type)
-        (expression
-          (switch_expression
-            (expression
-              (identifier))
-            (switch_body
-              (case_statement
-                (expression
-                  (number))
-                (expression
-                  (number)))
-              (case_statement
-                (expression
-                  (number))
-                (expression
-                  (number)))
-              (case_statement
-                (identifier_or_discard)
-                (expression
-                  (number)))))))))
-  (function_declaration
-    (identifier)
-    (parameter_list
-      (parameter
-        (identifier)
-        (type)))
-    (return_types
-      (type))
-    (function_body
-      (return_statement
-        (expression_list_or_single
+    (expression
+      (dict_literal
+        (object_pair
+          (identifier)
           (expression
-            (switch_expression
+            (number)))
+        (object_pair
+          (identifier)
+          (expression
+            (number))))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (identifier)))
+  (dict_literal
+    (object_pair
+      (identifier)
+      (expression
+        (string)))
+    (object_pair
+      (identifier)
+      (expression
+        (unary_expression
+          (expression
+            (identifier))))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string)))
+  (variable_declaration
+    (identifier)
+    (expression
+      (raw_string)))
+  (variable_declaration
+    (identifier)
+    (expression
+      (member_access
+        (array_access
+          (identifier)
+          (expression
+            (identifier)))
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (method_call
+        (member_access
+          (array_access
+            (identifier)
+            (expression
+              (identifier)))
+          (identifier))
+        (identifier))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (call_expression
+            (primitive_type)
+            (argument_list
               (expression
-                (identifier))
-              (switch_body
-                (case_statement
-                  (expression
-                    (number))
-                  (expression
-                    (number)))
-                (case_statement
-                  (identifier_or_discard)
-                  (expression
-                    (number)))))))))))
+                (number)))))
+        (expression
+          (call_expression
+            (primitive_type)
+            (argument_list
+              (expression
+                (number)))))))))
 
 ================================================================================
-Walrus tuples
+Statements
 ================================================================================
 
-sx, sy, rs := light2d_screen|nodes, i|
+assert count is 3
+defer free(buffer)
+unsafe:
+	free(buffer)
+$
+a, b := swap(x, y)
+a, b := (int, int) = pair()
+return left, right
 
 --------------------------------------------------------------------------------
 
 (source_file
+  (assert_statement
+    (expression
+      (match_expression
+        (expression
+          (identifier))
+        (expression_list
+          (expression
+            (number))))))
+  (defer_statement
+    (expression
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))))))
+  (unsafe_statement
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))))))
   (tuple_assignment
     (identifier_list
-      (identifier_or_discard
-        (identifier))
-      (identifier_or_discard
-        (identifier))
-      (identifier_or_discard
-        (identifier)))
-    (tuple_values
+      (identifier)
+      (identifier))
+    (expression_list
       (expression
         (call_expression
           (identifier)
@@ -746,215 +743,45 @@ sx, sy, rs := light2d_screen|nodes, i|
             (expression
               (identifier))
             (expression
-              (identifier))))))))
+              (identifier)))))))
+  (tuple_assignment
+    (identifier_list
+      (identifier)
+      (identifier))
+    (type_list
+      (type
+        (primitive_type))
+      (type
+        (primitive_type)))
+    (expression_list
+      (expression
+        (call_expression
+          (identifier)))))
+  (return_statement
+    (expression_list
+      (expression
+        (identifier))
+      (expression
+        (identifier)))))
 
 ================================================================================
-Parenthesized identifiers are not lambdas
+Comments
 ================================================================================
 
-@ f||:
-  y: (x) + 1
-  g: (x): x
-  if not (hit) then k = k + 1 $
-$
+? a full line comment
+
+x: 1 ? inline comment
+?
+? trailing banner
 
 --------------------------------------------------------------------------------
 
 (source_file
-  (function_declaration
+  (comment)
+  (variable_declaration
     (identifier)
-    (function_body
-      (variable_declaration
-        (identifier)
-        (expression
-          (binary_expression
-            (expression
-              (parenthesized_expression
-                (expression
-                  (identifier))))
-            (expression
-              (number)))))
-      (variable_declaration
-        (identifier)
-        (expression
-          (lambda
-            (lambda_param
-              (identifier))
-            (expression
-              (identifier)))))
-      (if_statement
-        (expression
-          (unary_expression
-            (expression
-              (parenthesized_expression
-                (expression
-                  (identifier))))))
-        (if_body
-          (assignment
-            (identifier)
-            (expression
-              (binary_expression
-                (expression
-                  (identifier))
-                (expression
-                  (number))))))))))
-
-================================================================================
-Elif arms may close with their own dollar
-================================================================================
-
-@ f||:
-  if a is 1 then
-    x: 1
-  $
-  elif a is 2 then
-    x: 2
-  $
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
-    (identifier)
-    (function_body
-      (if_statement
-        (expression
-          (binary_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))
-        (if_body
-          (variable_declaration
-            (identifier)
-            (expression
-              (number))))
-        (expression
-          (binary_expression
-            (expression
-              (identifier))
-            (expression
-              (number))))
-        (if_body
-          (variable_declaration
-            (identifier)
-            (expression
-              (number))))))))
-
-================================================================================
-Empty blocks
-================================================================================
-
-@ f||:
-  if a then
-  $
-  loop i:0 to 3 do
-  $
-  when debug then
-  $
-  switch v:
-  $
-$
-
-struct S:
-$
-
-enum E:
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
-    (identifier)
-    (function_body
-      (if_statement
-        (expression
-          (identifier)))
-      (loop_statement
-        (identifier)
-        (expression
-          (number))
-        (expression
-          (number))
-        (loop_body))
-      (when_statement
-        (identifier)
-        (when_body))
-      (switch_statement
-        (expression
-          (identifier))
-        (switch_body))))
-  (struct_declaration
-    (identifier))
-  (enum_declaration
-    (identifier)))
-
-================================================================================
-When with else
-================================================================================
-
-@ f||:
-  when debug then
-    x: 1
-  $
-  else
-    x: 2
-  $
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
-    (identifier)
-    (function_body
-      (when_statement
-        (identifier)
-        (when_body
-          (variable_declaration
-            (identifier)
-            (expression
-              (number))))
-        (when_body
-          (variable_declaration
-            (identifier)
-            (expression
-              (number))))))))
-
-================================================================================
-Primitive pipe calls
-================================================================================
-
-@ f||:
-  k: int|(out - lo) / step + 0.5|
-$
-
---------------------------------------------------------------------------------
-
-(source_file
-  (function_declaration
-    (identifier)
-    (function_body
-      (variable_declaration
-        (identifier)
-        (expression
-          (call_expression
-            (argument_list
-              (expression
-                (binary_expression
-                  (expression
-                    (binary_expression
-                      (expression
-                        (parenthesized_expression
-                          (expression
-                            (binary_expression
-                              (expression
-                                (identifier))
-                              (expression
-                                (identifier))))))
-                      (expression
-                        (identifier))))
-                  (expression
-                    (number)))))))))))
+    (expression
+      (number)))
+  (comment)
+  (comment)
+  (comment))
