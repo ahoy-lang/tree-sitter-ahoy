@@ -3,8 +3,6 @@
   "if"
   "then"
   "else"
-  "elif"
-  "pass"
   "guard"
   "loop"
   "switch"
@@ -12,9 +10,7 @@
   "import"
   "struct"
   "enum"
-  "alias"
-  "union"
-  "distinct"
+  "sum"
   "program"
   "return"
   "do"
@@ -29,17 +25,11 @@
   "and"
   "or"
   "in"
-  "while"
-  "until"
-  "defer"
-  "assert"
 ] @keyword
 
 ; Control flow statement keywords
 (halt_statement) @keyword
 (next_statement) @keyword
-(defer_statement) @keyword
-(assert_statement) @keyword
 
 ; Function calls
 
@@ -58,10 +48,6 @@
 
 (function_declaration
   method_name: (identifier) @function)
-
-; A method: the receiver type reads as a type, the method as a function
-(method_receiver
-  receiver_type: (identifier) @type)
 
 (function_declaration
   type_name: (identifier) @type)
@@ -113,17 +99,17 @@
 (enum_declaration
   name: (identifier) @type)
 
+(sum_declaration
+  ("sum" @keyword)
+  name: (identifier) @type)
+
 (enum_member
   name: (identifier) @constant)
 
-(distinct_declaration
-  name: (identifier) @type)
 
-(union_declaration
-  name: (identifier) @type)
-
-(alias_declaration
-  name: (identifier) @type)
+; Sum type variants
+(sum_variant
+  name: (identifier) @constructor)
 
 ; Operators
 
@@ -138,22 +124,13 @@
   "*"
   "/"
   "%"
-  "**"
   ">"
   "<"
   ">="
   "<="
   "??"
   "="
-  ":="
   "->"
-  "=>"
-  "bor"
-  "bxor"
-  "band"
-  "shl"
-  "shr"
-  "bnot"
 ] @operator
 
 ; Function declaration marker
@@ -164,10 +141,8 @@
 [
   ":"
   "::"
-  ":="
   ","
   "|"
-  "||"
   "$"
 ] @punctuation.delimiter
 
@@ -185,8 +160,6 @@
 ; Literals
 
 (string) @string
-(f_string) @string
-(raw_string) @string
 (char) @string.special
 (number) @number
 (boolean) @constant.builtin
