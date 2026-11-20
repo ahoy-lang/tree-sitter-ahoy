@@ -199,7 +199,15 @@
 ; Literals
 
 (string) @string
-(f_string) @string.special
+; F-strings: literal segments stay string-coloured, while each {expr}
+; interpolation parses as a normal expression. Identifiers inside resolve
+; through the fallback `(identifier) @variable` rule, so variables inside
+; braces look like variables rather than the whole string being green.
+(f_string_start) @string
+(f_string_end) @string
+(f_string_text) @string
+(f_string_interpolation
+  ["{" "}"] @punctuation.bracket)
 (raw_string) @string.special
 (char) @string.special
 (number) @number

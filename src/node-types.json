@@ -1382,6 +1382,49 @@
     }
   },
   {
+    "type": "f_string",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "f_string_end",
+          "named": true
+        },
+        {
+          "type": "f_string_interpolation",
+          "named": true
+        },
+        {
+          "type": "f_string_start",
+          "named": true
+        },
+        {
+          "type": "f_string_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "f_string_interpolation",
+    "named": true,
+    "fields": {
+      "expression": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "function_declaration",
     "named": true,
     "fields": {
@@ -3750,7 +3793,15 @@
     "named": false
   },
   {
-    "type": "f_string",
+    "type": "f_string_end",
+    "named": true
+  },
+  {
+    "type": "f_string_start",
+    "named": true
+  },
+  {
+    "type": "f_string_text",
     "named": true
   },
   {
@@ -3859,11 +3910,11 @@
   },
   {
     "type": "string",
-    "named": false
+    "named": true
   },
   {
     "type": "string",
-    "named": true
+    "named": false
   },
   {
     "type": "struct",

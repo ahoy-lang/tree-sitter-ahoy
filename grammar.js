@@ -980,14 +980,37 @@ module.exports = grammar({
       '`',
     )),
 
-    f_string: $ => token(seq(
-      'f',
-      '"',
+    // F-strings are split into literal text and {expression} interpolation
+    // groups so editors can highlight interpolated variables as variables
+    // instead of colouring the whole string. The compiler already parses each
+    // {..} group into an expression (pkg/parser_fstring.go); this mirrors
+    // that split in the tree-sitter grammar.
+    f_string: $ => seq(
+      $.f_string_start,
       repeat(choice(
-        /[^"\\]/,
-        /\\./,
+        $.f_string_text,
+        $.f_string_interpolation,
       )),
-      '"',
+      $.f_string_end,
+    ),
+
+    // A regex, not the literal 'f"': keyword extraction for `word:
+    // $.identifier` would otherwise lex just the `f` as a keyword prefix and
+    // split `f"..."` into an identifier followed by a string. It is also not
+    // token.immediate: immediate tokens are not selected reliably at the
+    // start of a declaration expression, which broke `x: f"..."`.
+    f_string_start: $ => token(prec(10, /f"/)),
+
+    // Immediate tokens here: whitespace and other extras inside a string are
+    // literal text, not skippable grammar trivia.
+    f_string_end: $ => token.immediate('"'),
+
+    f_string_text: $ => token.immediate(/([^"\\{]|\\.)+/),
+
+    f_string_interpolation: $ => prec(1, seq(
+      token.immediate('{'),
+      field('expression', $.expression),
+      token.immediate('}'),
     )),
 
     char: $ => token(seq(
