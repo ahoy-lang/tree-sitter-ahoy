@@ -398,6 +398,8 @@ module.exports = grammar({
         seq(':=', optional(seq('(', optional($.type_list), ')', '='))),
         seq(':', optional(seq('(', optional($.type_list), ')')), '='),
         seq(':', $.type_list, '='),
+        // Plain reassignment: a, b = x, y (also inside switch arms).
+        seq('=', optional(seq('(', optional($.type_list), ')', '='))),
       ),
       field('values', $.expression_list),
     )),

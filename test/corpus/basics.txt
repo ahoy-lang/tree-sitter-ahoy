@@ -341,6 +341,15 @@ switch command:
 	on .UP: move(0, -1)
 	_: halt
 $
+r, g, b = 1.0, 2.0, 3.0
+switch sector:
+	on 0:
+		r, g, b = 1.0, 0.0, 0.0
+	on 1:
+		r, g, b = 0.0, 1.0, 0.0
+	_:
+		r, g, b = 0.0, 0.0, 1.0
+$
 
 --------------------------------------------------------------------------------
 
@@ -405,7 +414,73 @@ $
     (case_statement
       (discard)
       (case_body
-        (halt_statement)))))
+        (halt_statement))))
+  (tuple_assignment
+    (identifier_list
+      (identifier)
+      (identifier)
+      (identifier))
+    (expression_list
+      (expression
+        (number))
+      (expression
+        (number))
+      (expression
+        (number))))
+  (switch_statement
+    (expression
+      (identifier))
+    (case_statement
+      (case_pattern
+        (case_value
+          (expression
+            (number))))
+      (case_body
+        (tuple_assignment
+          (identifier_list
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression_list
+            (expression
+              (number))
+            (expression
+              (number))
+            (expression
+              (number))))))
+    (case_statement
+      (case_pattern
+        (case_value
+          (expression
+            (number))))
+      (case_body
+        (tuple_assignment
+          (identifier_list
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression_list
+            (expression
+              (number))
+            (expression
+              (number))
+            (expression
+              (number))))))
+    (case_statement
+      (discard)
+      (case_body
+        (tuple_assignment
+          (identifier_list
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression_list
+            (expression
+              (number))
+            (expression
+              (number))
+            (expression
+              (number))))))))
 
 ================================================================================
 Structs, enums, sums, aliases
@@ -652,7 +727,13 @@ cast: int(1.5) + float(3)
   (variable_declaration
     (identifier)
     (expression
-      (f_string)))
+      (f_string
+        (f_string_start)
+        (f_string_text)
+        (f_string_interpolation
+          (expression
+            (identifier)))
+        (f_string_end))))
   (variable_declaration
     (identifier)
     (expression
@@ -786,3 +867,82 @@ x: 1 ? inline comment
   (comment)
   (comment)
   (comment))
+
+================================================================================
+F-strings
+================================================================================
+
+? Literal text is one node; every {expr} becomes an interpolation node so the
+? identifiers inside highlight as variables instead of the whole string.
+
+a: f"plain"
+b: f"count is {count}"
+c: f"{p.x} and {p.y}!"
+d: f"escaped \" quote {name}"
+e: f"call {f(x)} here"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (comment)
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string
+        (f_string_start)
+        (f_string_text)
+        (f_string_end))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string
+        (f_string_start)
+        (f_string_text)
+        (f_string_interpolation
+          (expression
+            (identifier)))
+        (f_string_end))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string
+        (f_string_start)
+        (f_string_interpolation
+          (expression
+            (member_access
+              (identifier)
+              (identifier))))
+        (f_string_text)
+        (f_string_interpolation
+          (expression
+            (member_access
+              (identifier)
+              (identifier))))
+        (f_string_text)
+        (f_string_end))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string
+        (f_string_start)
+        (f_string_text)
+        (f_string_interpolation
+          (expression
+            (identifier)))
+        (f_string_end))))
+  (variable_declaration
+    (identifier)
+    (expression
+      (f_string
+        (f_string_start)
+        (f_string_text)
+        (f_string_interpolation
+          (expression
+            (call_expression
+              (identifier)
+              (argument_list
+                (expression
+                  (identifier))))))
+        (f_string_text)
+        (f_string_end)))))
