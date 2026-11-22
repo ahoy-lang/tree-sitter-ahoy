@@ -946,3 +946,35 @@ e: f"call {f(x)} here"
                   (identifier))))))
         (f_string_text)
         (f_string_end)))))
+
+================================================================================
+Grouped parameters
+================================================================================
+
+@ f |(a, b: int)| int:
+  return a + b
+$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (grouped_parameter
+        (identifier)
+        (identifier)
+        (type
+          (primitive_type))))
+    (return_types
+      (type
+        (primitive_type)))
+    (block
+      (return_statement
+        (expression_list
+          (expression
+            (binary_expression
+              (expression
+                (identifier))
+              (expression
+                (identifier)))))))))
