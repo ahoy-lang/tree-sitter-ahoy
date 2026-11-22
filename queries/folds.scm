@@ -10,6 +10,10 @@
   (struct_body)
   (sum_declaration)
   (sum_variants)
+  (contract_declaration)
+  (contract_methods)
+  (impl_declaration)
+  (impl_body)
   (when_statement)
   (block)
 ] @fold

@@ -19,6 +19,9 @@
   "enum"
   "alias"
   "distinct"
+  "contract"
+  "impl"
+  "view"
   "program"
   "return"
   "do"
@@ -71,10 +74,19 @@
 
 ; Types
 (type) @type
+; The blanket `(identifier) @variable` fallback also matches the name
+; inside a type node (Vector3, Texture2D, user structs). Capturing that
+; identifier directly as @type is more specific, so imported/C type names
+; keep the type colour instead of falling back to variable text.
+(type (identifier) @type)
+(pointer_type (identifier) @type)
 (primitive_type) @type.builtin
 
 ; Variables
 (parameter
+  name: (identifier) @variable.parameter)
+
+(grouped_parameter
   name: (identifier) @variable.parameter)
 
 (variable_declaration
@@ -91,6 +103,20 @@
 
 (distinct_declaration
   name: (identifier) @type)
+
+(contract_declaration
+  name: (identifier) @type)
+
+(contract_method
+  name: (identifier) @function.method)
+
+(impl_declaration
+  contract: (identifier) @type
+  target: (identifier) @type)
+
+(impl_declaration "for" @keyword)
+
+(view_type "view" @type.builtin)
 
 (struct_declaration
   name: (identifier) @type)

@@ -69,6 +69,8 @@ module.exports = grammar({
       $.struct_declaration,
       $.alias_declaration,
       $.distinct_declaration,
+      $.contract_declaration,
+      $.impl_declaration,
       $.tuple_assignment,
       $.walrus_declaration,
       $.variable_declaration,
@@ -160,8 +162,20 @@ module.exports = grammar({
     )),
 
     parameter_list: $ => seq(
-      $.parameter,
-      repeat(seq(',', $.parameter)),
+      choice($.grouped_parameter, $.parameter),
+      repeat(seq(',', choice($.grouped_parameter, $.parameter))),
+    ),
+
+    // Shared-type parameter group: `(p0, p1, p2: float)`. The type is
+    // always inside the parentheses; the old trailing-type spelling is
+    // rejected by the compiler and not part of the grammar.
+    grouped_parameter: $ => seq(
+      '(',
+      field('name', $.identifier),
+      repeat(seq(',', field('name', $.identifier))),
+      ':',
+      field('type', $.type),
+      ')',
     ),
 
     parameter: $ => seq(
@@ -183,6 +197,7 @@ module.exports = grammar({
       $.array_type,
       $.buffer_type,
       $.dict_type,
+      $.view_type,
       $.function_type,
       $.pointer_type,
       $.identifier,
@@ -200,6 +215,8 @@ module.exports = grammar({
     array_type: $ => seq('array', '[', $.type, ']'),
 
     buffer_type: $ => seq('buffer', '[', $.type, ']'),
+
+    view_type: $ => seq('view', '[', $.type, ']'),
 
     dict_type: $ => choice(
       seq('dict', '[', $.type, ',', $.type, ']'),
@@ -229,7 +246,7 @@ module.exports = grammar({
     // ------------------------------------------------------------------
     struct_declaration: $ => seq(
       'struct',
-      optional(seq(':', 'json')),
+      optional(seq(':', choice('json', 'soa'))),
       field('name', $.identifier),
       ':',
       field('body', $.struct_body),
@@ -339,6 +356,55 @@ module.exports = grammar({
       ':',
       field('type', $.type),
     ),
+
+    // Contract: a named method set. The parser also generates a table
+    // struct with the same name; impls fill it.
+    contract_declaration: $ => seq(
+      'contract',
+      field('name', $.identifier),
+      ':',
+      field('methods', $.contract_methods),
+    ),
+
+    contract_methods: $ => prec.right(seq(
+      repeat($.contract_method),
+      '$',
+    )),
+
+    contract_method: $ => seq(
+      field('name', $.identifier),
+      '|',
+      optional(seq(
+        choice($.grouped_parameter, $.contract_param),
+        repeat(seq(',', choice($.grouped_parameter, $.contract_param))),
+      )),
+      '|',
+      field('return', $.type),
+    ),
+
+    contract_param: $ => seq(
+      field('name', $.identifier),
+      optional(seq(':', field('type', $.type))),
+    ),
+
+    // impl Contract for Type:
+    //     @ method |params| ret:
+    //         ...
+    //     $
+    // $
+    impl_declaration: $ => seq(
+      'impl',
+      field('contract', $.identifier),
+      'for',
+      field('target', $.identifier),
+      ':',
+      field('body', $.impl_body),
+    ),
+
+    impl_body: $ => prec.right(seq(
+      repeat($.function_declaration),
+      '$',
+    )),
 
     // Constant declaration: `NAME::int= 4` or `NAME:: 4`.
     constant_declaration: $ => prec.right(seq(

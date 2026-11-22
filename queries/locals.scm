@@ -36,5 +36,8 @@
 (parameter
   name: (identifier) @definition.parameter)
 
+(grouped_parameter
+  name: (identifier) @definition.parameter)
+
 (struct_field
   name: (identifier) @definition.field)

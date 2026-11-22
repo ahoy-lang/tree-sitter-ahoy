@@ -8,6 +8,8 @@
   (enum_declaration)
   (struct_declaration)
   (sum_declaration)
+  (contract_declaration)
+  (impl_declaration)
   (when_statement)
 ] @indent
 

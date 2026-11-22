@@ -25,6 +25,11 @@
   name: (identifier) @name
   type: (type)? @context) @item
 
+; Shared-type group: every name is a parameter of the same type.
+(grouped_parameter
+  name: (identifier) @name
+  type: (type) @context) @item
+
 ; Variables, typed (`x: T = v`) or inferred (`x: v`)
 (variable_declaration
   name: (identifier) @name

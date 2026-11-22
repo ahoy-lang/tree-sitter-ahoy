@@ -429,6 +429,10 @@
           "named": true
         },
         {
+          "type": "contract_declaration",
+          "named": true
+        },
+        {
           "type": "defer_statement",
           "named": true
         },
@@ -462,6 +466,10 @@
         },
         {
           "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "impl_declaration",
           "named": true
         },
         {
@@ -670,6 +678,10 @@
           "named": true
         },
         {
+          "type": "contract_declaration",
+          "named": true
+        },
+        {
           "type": "defer_statement",
           "named": true
         },
@@ -707,6 +719,10 @@
         },
         {
           "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "impl_declaration",
           "named": true
         },
         {
@@ -929,6 +945,113 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "contract_declaration",
+    "named": true,
+    "fields": {
+      "methods": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "contract_methods",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "contract_method",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "return": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "contract_param",
+          "named": true
+        },
+        {
+          "type": "grouped_parameter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "contract_methods",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "contract_method",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "contract_param",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
             "named": true
           }
         ]
@@ -1545,6 +1668,32 @@
     }
   },
   {
+    "type": "grouped_parameter",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "guard_statement",
     "named": true,
     "fields": {
@@ -1634,6 +1783,10 @@
             "named": true
           },
           {
+            "type": "contract_declaration",
+            "named": true
+          },
+          {
             "type": "defer_statement",
             "named": true
           },
@@ -1667,6 +1820,10 @@
           },
           {
             "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "impl_declaration",
             "named": true
           },
           {
@@ -1822,6 +1979,10 @@
             "named": true
           },
           {
+            "type": "contract_declaration",
+            "named": true
+          },
+          {
             "type": "defer_statement",
             "named": true
           },
@@ -1855,6 +2016,10 @@
           },
           {
             "type": "if_statement",
+            "named": true
+          },
+          {
+            "type": "impl_declaration",
             "named": true
           },
           {
@@ -1955,6 +2120,57 @@
           },
           {
             "type": "when_statement",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "impl_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "function_declaration",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "impl_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "impl_body",
+            "named": true
+          }
+        ]
+      },
+      "contract": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -2447,6 +2663,10 @@
       "required": true,
       "types": [
         {
+          "type": "grouped_parameter",
+          "named": true
+        },
+        {
           "type": "parameter",
           "named": true
         }
@@ -2786,6 +3006,10 @@
           "named": true
         },
         {
+          "type": "contract_declaration",
+          "named": true
+        },
+        {
           "type": "defer_statement",
           "named": true
         },
@@ -2819,6 +3043,10 @@
         },
         {
           "type": "if_statement",
+          "named": true
+        },
+        {
+          "type": "impl_declaration",
           "named": true
         },
         {
@@ -3347,6 +3575,10 @@
         {
           "type": "primitive_type",
           "named": true
+        },
+        {
+          "type": "view_type",
+          "named": true
         }
       ]
     }
@@ -3499,6 +3731,21 @@
           }
         ]
       }
+    }
+  },
+  {
+    "type": "view_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3737,11 +3984,11 @@
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "comment",
@@ -3750,6 +3997,10 @@
   },
   {
     "type": "continue",
+    "named": false
+  },
+  {
+    "type": "contract",
     "named": false
   },
   {
@@ -3817,6 +4068,10 @@
     "named": false
   },
   {
+    "type": "for",
+    "named": false
+  },
+  {
     "type": "guard",
     "named": false
   },
@@ -3830,6 +4085,10 @@
   },
   {
     "type": "if",
+    "named": false
+  },
+  {
+    "type": "impl",
     "named": false
   },
   {
@@ -3909,12 +4168,16 @@
     "named": false
   },
   {
-    "type": "string",
-    "named": true
+    "type": "soa",
+    "named": false
   },
   {
     "type": "string",
     "named": false
+  },
+  {
+    "type": "string",
+    "named": true
   },
   {
     "type": "struct",
@@ -3950,6 +4213,10 @@
   },
   {
     "type": "until",
+    "named": false
+  },
+  {
+    "type": "view",
     "named": false
   },
   {

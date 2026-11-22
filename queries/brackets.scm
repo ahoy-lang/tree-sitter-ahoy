@@ -18,3 +18,5 @@
 (struct_declaration "struct" @open (struct_body "$" @close))
 (enum_declaration "enum" @open (enum_members "$" @close))
 (sum_declaration (sum_keyword) @open (sum_variants "$" @close))
+(contract_declaration "contract" @open (contract_methods "$" @close))
+(impl_declaration "impl" @open (impl_body "$" @close))
