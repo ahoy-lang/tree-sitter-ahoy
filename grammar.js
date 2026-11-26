@@ -36,7 +36,6 @@ module.exports = grammar({
     [$.argument_list, $.parenthesized_expression],
     [$.identifier_list, $._case_expression],
     [$._case_expression, $._postfix_base, $.typed_object_literal],
-    [$.grouped_default, $.parenthesized_expression],
   ],
 
   rules: {
@@ -175,17 +174,18 @@ module.exports = grammar({
       repeat(seq(',', choice($.grouped_parameter, $.parameter))),
     ),
 
-    // Shared-type parameter group: `(p0, p1, p2): float`. The type always
-    // follows the closing parenthesis; the old inside-type spelling is
-    // rejected by the compiler and not part of the grammar.
+    // Shared-type parameter group: `(p0, p1, p2): float`. Per-name defaults
+    // are written inside the group (`(a = 1, b = 2): int`); equal defaults
+    // may instead use one scalar after the type (`(a, b): int = 0`).
     grouped_parameter: $ => seq(
       '(',
       field('name', $.identifier),
-      repeat(seq(',', field('name', $.identifier))),
+      optional(seq('=', field('default', $.expression))),
+      repeat(seq(',', field('name', $.identifier), optional(seq('=', field('default', $.expression))))),
       ')',
       ':',
       field('type', $.type),
-      optional(seq('=', field('default', choice($.expression, $.grouped_default)))),
+      optional(seq('=', field('default', $.expression))),
     ),
 
     parameter: $ => seq(
@@ -276,15 +276,17 @@ module.exports = grammar({
         field('type', $.type),
         optional(seq('=', field('default', $.expression))),
       ),
-      // Shared-type fields: `(bname, state): string`.
+      // Shared-type fields: `(bname, state): string`, with either per-name
+      // defaults `(x = 1, y = 2): int` or one scalar `(x, y): int = 0`.
       seq(
         '(',
         field('name', $.identifier),
-        repeat(seq(',', field('name', $.identifier))),
+        optional(seq('=', field('default', $.expression))),
+        repeat(seq(',', field('name', $.identifier), optional(seq('=', field('default', $.expression))))),
         ')',
         ':',
         field('type', $.type),
-        optional(seq('=', field('default', choice($.expression, $.grouped_default)))),
+        optional(seq('=', field('default', $.expression))),
       ),
       // Nested type header: `type smoke_particle:`. The following fields are
       // ordinary struct fields; indentation is not part of the token stream,
@@ -294,17 +296,6 @@ module.exports = grammar({
         field('name', $.identifier),
         ':',
       ),
-    ),
-
-    // Tuple default for grouped declarations: `= (0.0, 0.0, 0.0)`.
-    grouped_default: $ => seq(
-      '(',
-      optional(seq(
-        $.expression,
-        repeat(seq(',', $.expression)),
-        optional(','),
-      )),
-      ')',
     ),
 
     // Enum declaration: `enum Name:` or `enum:int Name:`.

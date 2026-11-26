@@ -1890,34 +1890,15 @@
     }
   },
   {
-    "type": "grouped_default",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "expression",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "grouped_parameter",
     "named": true,
     "fields": {
       "default": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
             "type": "expression",
-            "named": true
-          },
-          {
-            "type": "grouped_default",
             "named": true
           }
         ]
@@ -3644,15 +3625,11 @@
     "named": true,
     "fields": {
       "default": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
             "type": "expression",
-            "named": true
-          },
-          {
-            "type": "grouped_default",
             "named": true
           }
         ]
@@ -4346,11 +4323,11 @@
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "comment",
