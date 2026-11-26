@@ -36,6 +36,7 @@ module.exports = grammar({
     [$.argument_list, $.parenthesized_expression],
     [$.identifier_list, $._case_expression],
     [$._case_expression, $._postfix_base, $.typed_object_literal],
+    [$.grouped_default, $.parenthesized_expression],
   ],
 
   rules: {
@@ -174,16 +175,17 @@ module.exports = grammar({
       repeat(seq(',', choice($.grouped_parameter, $.parameter))),
     ),
 
-    // Shared-type parameter group: `(p0, p1, p2: float)`. The type is
-    // always inside the parentheses; the old trailing-type spelling is
+    // Shared-type parameter group: `(p0, p1, p2): float`. The type always
+    // follows the closing parenthesis; the old inside-type spelling is
     // rejected by the compiler and not part of the grammar.
     grouped_parameter: $ => seq(
       '(',
       field('name', $.identifier),
       repeat(seq(',', field('name', $.identifier))),
+      ')',
       ':',
       field('type', $.type),
-      ')',
+      optional(seq('=', field('default', choice($.expression, $.grouped_default)))),
     ),
 
     parameter: $ => seq(
@@ -274,6 +276,16 @@ module.exports = grammar({
         field('type', $.type),
         optional(seq('=', field('default', $.expression))),
       ),
+      // Shared-type fields: `(bname, state): string`.
+      seq(
+        '(',
+        field('name', $.identifier),
+        repeat(seq(',', field('name', $.identifier))),
+        ')',
+        ':',
+        field('type', $.type),
+        optional(seq('=', field('default', choice($.expression, $.grouped_default)))),
+      ),
       // Nested type header: `type smoke_particle:`. The following fields are
       // ordinary struct fields; indentation is not part of the token stream,
       // so the header is kept as a single field instead of guessing a scope.
@@ -282,6 +294,17 @@ module.exports = grammar({
         field('name', $.identifier),
         ':',
       ),
+    ),
+
+    // Tuple default for grouped declarations: `= (0.0, 0.0, 0.0)`.
+    grouped_default: $ => seq(
+      '(',
+      optional(seq(
+        $.expression,
+        repeat(seq(',', $.expression)),
+        optional(','),
+      )),
+      ')',
     ),
 
     // Enum declaration: `enum Name:` or `enum:int Name:`.
