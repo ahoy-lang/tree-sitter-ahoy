@@ -36,6 +36,10 @@
         {
           "type": "expression",
           "named": true
+        },
+        {
+          "type": "named_argument",
+          "named": true
         }
       ]
     }
@@ -58,6 +62,10 @@
           },
           {
             "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
             "named": true
           },
           {
@@ -255,6 +263,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "dict_access",
             "named": true
           },
@@ -272,6 +284,10 @@
           },
           {
             "type": "sum_keyword",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
             "named": true
           }
         ]
@@ -421,6 +437,10 @@
           "named": true
         },
         {
+          "type": "brace_member_access",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -469,10 +489,6 @@
           "named": true
         },
         {
-          "type": "impl_declaration",
-          "named": true
-        },
-        {
           "type": "import_statement",
           "named": true
         },
@@ -518,6 +534,14 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "spawn_statement",
+          "named": true
+        },
+        {
+          "type": "static_declaration",
           "named": true
         },
         {
@@ -581,6 +605,116 @@
     "fields": {}
   },
   {
+    "type": "brace_member_access",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "char",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "f_string",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "raw_string",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "buffer_type",
     "named": true,
     "fields": {},
@@ -603,6 +737,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "ahoy",
+            "named": false
+          },
           {
             "type": "identifier",
             "named": true
@@ -666,6 +804,10 @@
           "named": true
         },
         {
+          "type": "brace_member_access",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -718,11 +860,11 @@
           "named": true
         },
         {
-          "type": "if_statement",
+          "type": "identifier",
           "named": true
         },
         {
-          "type": "impl_declaration",
+          "type": "if_statement",
           "named": true
         },
         {
@@ -783,6 +925,14 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "spawn_statement",
+          "named": true
+        },
+        {
+          "type": "static_declaration",
           "named": true
         },
         {
@@ -978,9 +1128,35 @@
     }
   },
   {
+    "type": "contract_embed",
+    "named": true,
+    "fields": {
+      "contract": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "contract_method",
     "named": true,
     "fields": {
+      "default": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
       "name": {
         "multiple": false,
         "required": true,
@@ -996,7 +1172,7 @@
         "required": true,
         "types": [
           {
-            "type": "type",
+            "type": "return_types",
             "named": true
           }
         ]
@@ -1026,7 +1202,15 @@
       "required": false,
       "types": [
         {
+          "type": "contract_embed",
+          "named": true
+        },
+        {
           "type": "contract_method",
+          "named": true
+        },
+        {
+          "type": "contract_type_alias",
           "named": true
         }
       ]
@@ -1049,6 +1233,32 @@
       "type": {
         "multiple": false,
         "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "contract_type_alias",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
         "types": [
           {
             "type": "type",
@@ -1103,6 +1313,10 @@
           },
           {
             "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
             "named": true
           },
           {
@@ -1395,6 +1609,10 @@
           "named": true
         },
         {
+          "type": "brace_member_access",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -1456,6 +1674,10 @@
         },
         {
           "type": "raw_string",
+          "named": true
+        },
+        {
+          "type": "spawn_expression",
           "named": true
         },
         {
@@ -1775,6 +1997,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -1823,10 +2049,6 @@
             "named": true
           },
           {
-            "type": "impl_declaration",
-            "named": true
-          },
-          {
             "type": "import_statement",
             "named": true
           },
@@ -1872,6 +2094,14 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "spawn_statement",
+            "named": true
+          },
+          {
+            "type": "static_declaration",
             "named": true
           },
           {
@@ -1971,6 +2201,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -2019,10 +2253,6 @@
             "named": true
           },
           {
-            "type": "impl_declaration",
-            "named": true
-          },
-          {
             "type": "import_statement",
             "named": true
           },
@@ -2068,6 +2298,14 @@
           },
           {
             "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "spawn_statement",
+            "named": true
+          },
+          {
+            "type": "static_declaration",
             "named": true
           },
           {
@@ -2123,51 +2361,10 @@
             "named": true
           }
         ]
-      }
-    }
-  },
-  {
-    "type": "impl_body",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "function_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "impl_declaration",
-    "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "impl_body",
-            "named": true
-          }
-        ]
       },
-      "contract": {
+      "empty": {
         "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "target": {
-        "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "identifier",
@@ -2404,6 +2601,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -2506,6 +2707,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -2585,6 +2790,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "named_argument",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -2812,6 +3043,10 @@
             "named": true
           },
           {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -2998,6 +3233,10 @@
           "named": true
         },
         {
+          "type": "brace_member_access",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -3046,10 +3285,6 @@
           "named": true
         },
         {
-          "type": "impl_declaration",
-          "named": true
-        },
-        {
           "type": "import_statement",
           "named": true
         },
@@ -3095,6 +3330,14 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "spawn_statement",
+          "named": true
+        },
+        {
+          "type": "static_declaration",
           "named": true
         },
         {
@@ -3153,6 +3396,74 @@
     }
   },
   {
+    "type": "spawn_expression",
+    "named": true,
+    "fields": {
+      "call": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "spawn_statement",
+    "named": true,
+    "fields": {
+      "call": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "static_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "static_member_access",
     "named": true,
     "fields": {
@@ -3180,6 +3491,10 @@
           },
           {
             "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
             "named": true
           },
           {
@@ -3514,6 +3829,16 @@
         "types": [
           {
             "type": "identifier_list",
+            "named": true
+          }
+        ]
+      },
+      "types": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type_list",
             "named": true
           }
         ]
@@ -3939,6 +4264,10 @@
     "named": false
   },
   {
+    "type": "ahoy",
+    "named": false
+  },
+  {
     "type": "alias",
     "named": false
   },
@@ -3984,11 +4313,11 @@
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "comment",
@@ -4068,10 +4397,6 @@
     "named": false
   },
   {
-    "type": "for",
-    "named": false
-  },
-  {
     "type": "guard",
     "named": false
   },
@@ -4085,10 +4410,6 @@
   },
   {
     "type": "if",
-    "named": false
-  },
-  {
-    "type": "impl",
     "named": false
   },
   {
@@ -4169,6 +4490,10 @@
   },
   {
     "type": "soa",
+    "named": false
+  },
+  {
+    "type": "static",
     "named": false
   },
   {

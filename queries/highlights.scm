@@ -20,7 +20,6 @@
   "alias"
   "distinct"
   "contract"
-  "impl"
   "view"
   "program"
   "return"
@@ -33,11 +32,20 @@
   "assert"
   "defer"
   "unsafe"
+  "static"
 ] @keyword
 
 ; Control flow statement keywords
 (halt_statement) @keyword
 (next_statement) @keyword
+
+; Contextual empty if-arm: `if C pass else ...`
+(if_statement
+  empty: (identifier) @keyword)
+
+; Task spawn: `ahoy f(args)` and `r: ahoy f(args)`
+(spawn_statement "ahoy" @keyword)
+(spawn_expression "ahoy" @keyword)
 
 ; Function calls
 (call_expression
@@ -72,6 +80,10 @@
   function: (identifier) @function.builtin
   (#match? @function.builtin "^(ahoy|ahoyf|print|printf|sprintf|sahoyf|log|panic)$"))
 
+; `ahoy("...")` print shorthand: `ahoy` is a keyword token, not an identifier.
+(call_expression
+  function: "ahoy" @function.builtin)
+
 ; Types
 (type) @type
 ; The blanket `(identifier) @variable` fallback also matches the name
@@ -92,8 +104,14 @@
 (variable_declaration
   name: (identifier) @variable)
 
+(static_declaration
+  name: (identifier) @variable)
+
 (walrus_declaration
   name: (identifier) @variable)
+
+(named_argument
+  name: (identifier) @variable.parameter)
 
 (constant_declaration
   name: (identifier) @constant)
@@ -109,12 +127,6 @@
 
 (contract_method
   name: (identifier) @function.method)
-
-(impl_declaration
-  contract: (identifier) @type
-  target: (identifier) @type)
-
-(impl_declaration "for" @keyword)
 
 (view_type "view" @type.builtin)
 
@@ -258,6 +270,12 @@
 
 (static_member_access
   member: (identifier) @property)
+
+; Quoted field access: obj{'field'} / obj{"field"}
+(brace_member_access
+  key: (identifier) @property)
+(brace_member_access
+  key: (string) @property)
 
 ; Comments
 

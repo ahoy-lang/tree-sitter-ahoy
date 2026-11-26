@@ -19,7 +19,6 @@ module.exports = grammar({
     [$.parameter, $.type],
     [$.expression_list, $.ternary_expression],
     [$.ternary_expression, $.lambda_expression],
-    [$.expression, $.typed_object_literal],
     [$.primitive_type, $.dict_type],
     [$.primitive_type, $.array_type],
     [$.case_body],
@@ -30,6 +29,13 @@ module.exports = grammar({
     [$._case_expression, $._postfix_base],
     [$._case_expression, $.expression],
     [$._case_expression, $.expression, $._postfix_base],
+    [$.spawn_statement, $._postfix_base],
+    [$.type, $.expression],
+    [$.typed_object_literal, $._postfix_base],
+    [$.expression, $._postfix_base, $.typed_object_literal],
+    [$.argument_list, $.parenthesized_expression],
+    [$.identifier_list, $._case_expression],
+    [$._case_expression, $._postfix_base, $.typed_object_literal],
   ],
 
   rules: {
@@ -70,7 +76,6 @@ module.exports = grammar({
       $.alias_declaration,
       $.distinct_declaration,
       $.contract_declaration,
-      $.impl_declaration,
       $.tuple_assignment,
       $.walrus_declaration,
       $.variable_declaration,
@@ -85,6 +90,8 @@ module.exports = grammar({
       $.assert_statement,
       $.defer_statement,
       $.unsafe_statement,
+      $.static_declaration,
+      $.spawn_statement,
       $._expression_statement,
     ),
 
@@ -102,6 +109,7 @@ module.exports = grammar({
       $.method_call,
       $.member_access,
       $.static_member_access,
+      $.brace_member_access,
       $.array_access,
       $.dict_access,
       $.array_literal,
@@ -253,7 +261,7 @@ module.exports = grammar({
     ),
 
     struct_body: $ => prec.right(seq(
-      repeat($.struct_field),
+      repeat(choice($.struct_field, ',')),
       '$',
     )),
 
@@ -285,8 +293,14 @@ module.exports = grammar({
       field('members', $.enum_members),
     ),
 
-    enum_members: $ => prec.right(seq(
-      repeat($.enum_member),
+    enum_members: $ => prec.right(choice(
+      // Comma-separated inline members, with an optional trailing comma.
+      seq(
+        repeat1(choice($.enum_member, ',')),
+        optional('$'),
+      ),
+      // Newline-separated block members have no commas; the repeat above
+      // already accepts those, so this is only the empty-enum case.
       '$',
     )),
 
@@ -358,7 +372,7 @@ module.exports = grammar({
     ),
 
     // Contract: a named method set. The parser also generates a table
-    // struct with the same name; impls fill it.
+    // struct with the same name; receiver methods fill it.
     contract_declaration: $ => seq(
       'contract',
       field('name', $.identifier),
@@ -367,9 +381,25 @@ module.exports = grammar({
     ),
 
     contract_methods: $ => prec.right(seq(
-      repeat($.contract_method),
+      repeat(choice(
+        $.contract_embed,
+        $.contract_type_alias,
+        $.contract_method,
+      )),
       '$',
     )),
+
+    contract_embed: $ => seq(
+      field('contract', $.identifier),
+      repeat(seq(',', field('contract', $.identifier))),
+    ),
+
+    contract_type_alias: $ => seq(
+      'type',
+      field('name', $.identifier),
+      '=',
+      field('type', $.type),
+    ),
 
     contract_method: $ => seq(
       field('name', $.identifier),
@@ -379,32 +409,15 @@ module.exports = grammar({
         repeat(seq(',', choice($.grouped_parameter, $.contract_param))),
       )),
       '|',
-      field('return', $.type),
+      field('return', $.return_types),
+      // Optional default body: `note || string:` then a block closed by `$`.
+      optional(seq(':', field('default', $.block))),
     ),
 
     contract_param: $ => seq(
       field('name', $.identifier),
       optional(seq(':', field('type', $.type))),
     ),
-
-    // impl Contract for Type:
-    //     @ method |params| ret:
-    //         ...
-    //     $
-    // $
-    impl_declaration: $ => seq(
-      'impl',
-      field('contract', $.identifier),
-      'for',
-      field('target', $.identifier),
-      ':',
-      field('body', $.impl_body),
-    ),
-
-    impl_body: $ => prec.right(seq(
-      repeat($.function_declaration),
-      '$',
-    )),
 
     // Constant declaration: `NAME::int= 4` or `NAME:: 4`.
     constant_declaration: $ => prec.right(seq(
@@ -439,8 +452,10 @@ module.exports = grammar({
           $.sum_keyword,
           $.member_access,
           $.static_member_access,
+          $.brace_member_access,
           $.array_access,
           $.dict_access,
+          $.unary_expression,
         )),
         field('operator', choice('=', '+=', '-=', '*=', '/=', '%=')),
         field('value', $.expression),
@@ -449,25 +464,29 @@ module.exports = grammar({
         field('target', choice(
           $.member_access,
           $.static_member_access,
+          $.brace_member_access,
           $.array_access,
           $.dict_access,
+          $.unary_expression,
         )),
         field('operator', ':'),
         field('value', $.expression),
       ),
     )),
 
-    // Tuple assignment / multiple return: `a, b := f()`, `a, b := (int, int) = f()`.
+    // Tuple assignment / multiple return: `a, b := f()`, `a, b := (int, int) = f()`,
+    // and inferred tuple declarations `a, b: f()`.
     tuple_assignment: $ => prec.right(seq(
       field('targets', $.identifier_list),
       choice(
-        seq(':=', optional(seq('(', optional($.type_list), ')', '='))),
-        seq(':', optional(seq('(', optional($.type_list), ')')), '='),
-        seq(':', $.type_list, '='),
+        seq(':=', optional(seq('(', optional($.type_list), ')', '=')), field('values', $.expression_list)),
+        seq(':', optional(seq('(', optional($.type_list), ')')), '=', field('values', $.expression_list)),
+        seq(':', field('types', $.type_list), '=', field('values', $.expression_list)),
+        // Inferred tuple declaration: a, b: f().
+        seq(':', field('values', $.expression_list)),
         // Plain reassignment: a, b = x, y (also inside switch arms).
-        seq('=', optional(seq('(', optional($.type_list), ')', '='))),
+        seq('=', optional(seq('(', optional($.type_list), ')', '=')), field('values', $.expression_list)),
       ),
-      field('values', $.expression_list),
     )),
 
     type_list: $ => seq($.type, repeat(seq(',', $.type))),
@@ -486,6 +505,19 @@ module.exports = grammar({
     // Control flow
     // ------------------------------------------------------------------
     if_statement: $ => prec.right(choice(
+      // Empty then-arm spelling: `if C pass else B $` (desugars to
+      // `if not C then B`). `pass` is contextual here, not a reserved word,
+      // so a variable named `pass` still parses as a declaration elsewhere.
+      seq(
+        'if',
+        field('condition', $.expression),
+        field('empty', $.identifier),
+        optional(seq(
+          'else',
+          field('alternative', repeat($._statement)),
+        )),
+        '$',
+      ),
       // Shared terminator: one `$` closes the whole if/elif/else chain.
       seq(
         'if',
@@ -552,6 +584,7 @@ module.exports = grammar({
 
     // A switch arm may be a bare literal (the value of the switch expression).
     _case_expression: $ => choice(
+      $.identifier,
       $.number,
       $.string,
       $.raw_string,
@@ -561,7 +594,11 @@ module.exports = grammar({
       $.null,
     ),
 
-    case_body: $ => repeat1(choice($._statement, $._case_expression)),
+    case_body: $ => repeat1(choice(
+      $._statement,
+      // Tuple-valued arm body: `"EXCELLENT", 1` / `10, 20`.
+      seq($._case_expression, repeat(seq(',', $._case_expression))),
+    )),
 
     // Loop statement
     loop_statement: $ => seq(
@@ -666,6 +703,23 @@ module.exports = grammar({
     // Next statement (continue to next iteration)
     next_statement: $ => choice('next', 'continue'),
 
+    // Function-local persistent storage: `static calls: int = 0`.
+    static_declaration: $ => seq(
+      'static',
+      field('name', $.identifier),
+      ':',
+      optional(seq(field('type', $.type), '=')),
+      field('value', $.expression),
+    ),
+
+    // Task spawn statement: `ahoy f(args)` / `ahoy obj.method(args)`.
+    // The parenthesised spellings remain ordinary call expressions so
+    // `ahoy("text", x)` keeps its print-shorthand parse.
+    spawn_statement: $ => seq(
+      'ahoy',
+      field('call', $.call_expression),
+    ),
+
     assert_statement: $ => seq(
       'assert',
       field('condition', $.expression),
@@ -697,6 +751,7 @@ module.exports = grammar({
     // Expressions
     // ------------------------------------------------------------------
     expression: $ => choice(
+      $.spawn_expression,
       $.ternary_expression,
       $.match_expression,
       $.binary_expression,
@@ -707,6 +762,7 @@ module.exports = grammar({
       $.method_call,
       $.member_access,
       $.static_member_access,
+      $.brace_member_access,
       $.array_access,
       $.dict_access,
       $.array_literal,
@@ -816,10 +872,17 @@ module.exports = grammar({
       field('name', $.identifier),
     )),
 
+    // Task spawn used as a value: `r: ahoy f(args)`.
+    spawn_expression: $ => prec(15, seq(
+      'ahoy',
+      field('call', $.call_expression),
+    )),
+
     // Function call: f(args), int(x), f32(x)
     call_expression: $ => prec(15, seq(
       field('function', choice(
         $.identifier,
+        'ahoy',
         $.primitive_type,
         $.member_access,
       )),
@@ -869,9 +932,19 @@ module.exports = grammar({
       $.null,
     )),
 
+    // Named argument: `create_window(title: "App", width: 1920)`.
+    // A single-parameter lambda (`map(x: x * 2)`) has the same token shape;
+    // highlighting is unaffected and the compiler decides which it is.
+    named_argument: $ => seq(
+      field('name', $.identifier),
+      ':',
+      field('value', $.expression),
+    ),
+
     argument_list: $ => seq(
-      $.expression,
-      repeat(seq(',', $.expression)),
+      choice($.expression, $.named_argument),
+      repeat(seq(',', choice($.expression, $.named_argument))),
+      optional(','),
     ),
 
     // Method call: obj.method(args), Type.make(args)
@@ -899,6 +972,14 @@ module.exports = grammar({
       field('member', $.identifier),
     )),
 
+    // Quoted field access: obj{'field'} / obj{"field"}.
+    brace_member_access: $ => prec(17, seq(
+      field('object', $._postfix_base),
+      '{',
+      field('key', choice($.string, $.identifier)),
+      '}',
+    )),
+
     // Array access: arr[i], with optional string slice s[lo:hi]
     array_access: $ => prec(17, seq(
       field('array', $._postfix_base),
@@ -906,9 +987,9 @@ module.exports = grammar({
       choice(
         field('index', $.expression),
         seq(
-          field('start', $.expression),
+          optional(field('start', $.expression)),
           ':',
-          field('end', $.expression),
+          optional(field('end', $.expression)),
         ),
       ),
       ']',
@@ -941,6 +1022,7 @@ module.exports = grammar({
       $.method_call,
       $.member_access,
       $.static_member_access,
+      $.brace_member_access,
       $.array_access,
       $.dict_access,
     ),
@@ -951,6 +1033,7 @@ module.exports = grammar({
       optional(seq(
         $.expression,
         repeat(seq(',', $.expression)),
+        optional(','),
       )),
       ']',
     ),
@@ -962,6 +1045,7 @@ module.exports = grammar({
         optional(seq(
           choice($.object_pair, $.dict_pair),
           repeat(seq(',', choice($.object_pair, $.dict_pair))),
+          optional(','),
         )),
         '}',
       ),
@@ -970,21 +1054,25 @@ module.exports = grammar({
         optional(seq(
           $.dict_pair,
           repeat(seq(',', $.dict_pair)),
+          optional(','),
         )),
         '>',
       ),
     ))),
 
     // Struct instantiation: Signal{name: name, handler: handler}
-    typed_object_literal: $ => seq(
+    // Higher precedence than `identifier` + dict_literal, which has the same
+    // token shape but loses the type name and the object-literal structure.
+    typed_object_literal: $ => prec.dynamic(20, seq(
       field('type_name', $.identifier),
       '{',
       optional(seq(
         $.object_pair,
         repeat(seq(',', $.object_pair)),
+        optional(','),
       )),
       '}',
-    ),
+    )),
 
     object_pair: $ => seq(
       field('key', $.identifier),
@@ -1023,7 +1111,9 @@ module.exports = grammar({
     identifier: $ => /[a-zA-Z][a-zA-Z0-9_]*|_[a-zA-Z0-9_]+/,
 
     // `_` discard placeholder (`a, _ := f()`, `_:` default switch arm).
-    discard: $ => token(prec(2, '_')),
+    // No high lexical precedence: `_MAX_UNDO` must lex as one identifier, not
+    // as a discard followed by `MAX_UNDO`.
+    discard: $ => token('_'),
 
     number: $ => token(choice(
       /0[xX][0-9a-fA-F_]+/,
@@ -1033,13 +1123,26 @@ module.exports = grammar({
       /\d[\d_]*/,
     )),
 
-    string: $ => token(seq(
-      '"',
-      repeat(choice(
-        /[^"\\]/,
-        /\\./,
-      )),
-      '"',
+    // Both quote styles produce string tokens in the compiler; single quotes
+    // are also used for character literals, but a multi-character single-
+    // quoted value (for example an object key) is still a string.
+    string: $ => token(choice(
+      seq(
+        '"',
+        repeat(choice(
+          /[^"\\]/,
+          /\\./,
+        )),
+        '"',
+      ),
+      seq(
+        "'",
+        repeat(choice(
+          /[^'\\]/,
+          /\\./,
+        )),
+        "'",
+      ),
     )),
 
     raw_string: $ => token(seq(
@@ -1073,7 +1176,10 @@ module.exports = grammar({
     // literal text, not skippable grammar trivia.
     f_string_end: $ => token.immediate('"'),
 
-    f_string_text: $ => token.immediate(/([^"\\{]|\\.)+/),
+    // Higher lexical precedence than comments: otherwise a `?` at the start
+    // of f-string text is consumed as a comment (the comment token is longer
+    // because it can include the closing quote).
+    f_string_text: $ => token.immediate(prec(2, /([^"\\{]|\\.)+/)),
 
     f_string_interpolation: $ => prec(1, seq(
       token.immediate('{'),
