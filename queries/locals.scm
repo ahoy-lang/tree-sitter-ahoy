@@ -30,6 +30,9 @@
 (variable_declaration
   name: (identifier) @definition.var)
 
+(grouped_local_declaration
+  name: (identifier) @definition.var)
+
 (constant_declaration
   name: (identifier) @definition.constant)
 

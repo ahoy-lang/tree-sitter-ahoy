@@ -477,6 +477,10 @@
           "named": true
         },
         {
+          "type": "grouped_local_declaration",
+          "named": true
+        },
+        {
           "type": "guard_statement",
           "named": true
         },
@@ -849,6 +853,10 @@
         },
         {
           "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "grouped_local_declaration",
           "named": true
         },
         {
@@ -1890,6 +1898,42 @@
     }
   },
   {
+    "type": "grouped_local_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "grouped_parameter",
     "named": true,
     "fields": {
@@ -2044,6 +2088,10 @@
           },
           {
             "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_local_declaration",
             "named": true
           },
           {
@@ -2248,6 +2296,10 @@
           },
           {
             "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_local_declaration",
             "named": true
           },
           {
@@ -3280,6 +3332,10 @@
         },
         {
           "type": "function_declaration",
+          "named": true
+        },
+        {
+          "type": "grouped_local_declaration",
           "named": true
         },
         {
@@ -4323,11 +4379,11 @@
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "comment",

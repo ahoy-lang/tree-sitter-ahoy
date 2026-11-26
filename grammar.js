@@ -19,6 +19,8 @@ module.exports = grammar({
     [$.parameter, $.type],
     [$.expression_list, $.ternary_expression],
     [$.ternary_expression, $.lambda_expression],
+    [$.parameter, $.grouped_local_declaration, $.expression],
+    [$.parameter, $.grouped_local_declaration],
     [$.primitive_type, $.dict_type],
     [$.primitive_type, $.array_type],
     [$.case_body],
@@ -76,6 +78,7 @@ module.exports = grammar({
       $.alias_declaration,
       $.distinct_declaration,
       $.contract_declaration,
+      $.grouped_local_declaration,
       $.tuple_assignment,
       $.walrus_declaration,
       $.variable_declaration,
@@ -447,6 +450,20 @@ module.exports = grammar({
       ':',
       optional(seq(field('type', $.type), '=')),
       field('value', $.expression),
+    )),
+
+    // Grouped local declaration: `(a, b = 1): Type = 0`.
+    // Locals must be initialized; the scalar is a shared base value and
+    // per-name values override it.
+    grouped_local_declaration: $ => prec.right(seq(
+      '(',
+      field('name', $.identifier),
+      optional(seq('=', field('value', $.expression))),
+      repeat(seq(',', field('name', $.identifier), optional(seq('=', field('value', $.expression))))),
+      ')',
+      ':',
+      field('type', $.type),
+      optional(seq('=', field('value', $.expression))),
     )),
 
     // `x := value` (the compiler rejects this form for a single name, but it

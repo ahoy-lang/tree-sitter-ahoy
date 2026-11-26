@@ -35,6 +35,11 @@
   name: (identifier) @name
   type: (type)? @context) @item
 
+; Grouped locals: every name shares one type.
+(grouped_local_declaration
+  name: (identifier) @name
+  type: (type) @context) @item
+
 ; Constants, with or without a type
 (constant_declaration
   name: (identifier) @name

@@ -104,6 +104,9 @@
 (variable_declaration
   name: (identifier) @variable)
 
+(grouped_local_declaration
+  name: (identifier) @variable)
+
 (static_declaration
   name: (identifier) @variable)
 
