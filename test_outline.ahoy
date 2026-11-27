@@ -14,5 +14,5 @@ $
 
 @ main ||:
   p: player{name: "Alice", age: 30}
-  print|"Hello"|
+  print("Hello")
 $

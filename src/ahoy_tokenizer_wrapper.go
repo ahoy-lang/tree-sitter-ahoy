@@ -21,6 +21,18 @@ import (
 "ahoy"
 )
 
+//export ahoy_token_indent
+func ahoy_token_indent() C.int { return C.int(ahoy.TOKEN_INDENT) }
+
+//export ahoy_token_dedent
+func ahoy_token_dedent() C.int { return C.int(ahoy.TOKEN_DEDENT) }
+
+//export ahoy_token_newline
+func ahoy_token_newline() C.int { return C.int(ahoy.TOKEN_NEWLINE) }
+
+//export ahoy_token_end
+func ahoy_token_end() C.int { return C.int(ahoy.TOKEN_END) }
+
 //export tokenize_ahoy
 func tokenize_ahoy(source *C.char) *C.TokenList {
 goSource := C.GoString(source)

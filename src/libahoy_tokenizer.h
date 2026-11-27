@@ -99,6 +99,10 @@ typedef struct { void *data; GoInt len; GoInt cap; } GoSlice;
 extern "C" {
 #endif
 
+extern int ahoy_token_indent(void);
+extern int ahoy_token_dedent(void);
+extern int ahoy_token_newline(void);
+extern int ahoy_token_end(void);
 extern TokenList* tokenize_ahoy(char* source);
 extern void free_token_list(TokenList* list);
 

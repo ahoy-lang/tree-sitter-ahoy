@@ -1,7 +1,7 @@
 module ahoy-tokenizer
 
-go 1.25
+go 1.27
 
-replace ahoy => ../../ahoy
+replace ahoy => ../../ahoy/pkg
 
 require ahoy v0.0.0
