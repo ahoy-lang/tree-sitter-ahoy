@@ -19,7 +19,23 @@ module.exports = grammar({
     [$.parameter, $.type],
     [$.expression_list, $.ternary_expression],
     [$.ternary_expression, $.lambda_expression],
+    [$.expression, $.lambda_expression],
     [$.parameter, $.grouped_local_declaration, $.expression],
+    [$.parameter, $.grouped_local_declaration, $.tuple_target, $.expression],
+    [$.parameter, $.grouped_local_declaration, $.tuple_target],
+    [$.grouped_local_declaration, $.tuple_target],
+    [$.tuple_target],
+    [$.tuple_target, $._case_expression],
+    [$.variable_declaration, $.tuple_target],
+    [$.assignment, $.tuple_target],
+    [$.walrus_declaration, $.tuple_target],
+    [$.tuple_group_target, $._case_expression],
+    [$.walrus_declaration, $.tuple_group_target],
+    [$.assignment, $.tuple_group_target],
+    [$.variable_declaration, $.tuple_group_target],
+    [$.grouped_local_declaration, $.tuple_group_target],
+    [$.parameter, $.grouped_local_declaration, $.tuple_group_target],
+    [$.parameter, $.grouped_local_declaration, $.tuple_group_target, $.expression],
     [$.parameter, $.grouped_local_declaration],
     [$.primitive_type, $.dict_type],
     [$.primitive_type, $.array_type],
@@ -127,10 +143,11 @@ module.exports = grammar({
     // ------------------------------------------------------------------
     // Function declarations
     //
-    //   @ name |params| ret:
-    //   @ (recv Type) name |params| ret:
-    //   @ Type.name |params| ret:
-    // The older `name :: |params| ret:` form is still accepted.
+    //   @ name |params| ret do
+    //   @ (recv Type) name |params| ret do
+    //   @ Type.name |params| ret do
+    // The trailing `:` still parses (deprecated by the compiler), as does
+    // the older `name :: |params| ret:` form without the `@` marker.
     // ------------------------------------------------------------------
     function_declaration: $ => prec.right(choice(
       // `@`-prefixed form also supports associated functions: @ Type.name
@@ -155,8 +172,33 @@ module.exports = grammar({
         optional($.parameter_list),
         '|',
         optional(field('return_type', $.return_types)),
-        ':',
+        choice('do', ':'),
         field('body', $.block),
+      ),
+      // Empty body: the `$` alone closes the function, so no marker is
+      // needed: `@ f || void $`.
+      seq(
+        '@',
+        optional(seq(
+          '(',
+          field('receiver_name', $.identifier),
+          field('receiver_type', $.type),
+          ')',
+        )),
+        choice(
+          seq(
+            field('type_name', $.identifier),
+            '.',
+            field('method_name', $.identifier),
+          ),
+          field('name', $.identifier),
+        ),
+        optional('::'),
+        '|',
+        optional($.parameter_list),
+        '|',
+        optional(field('return_type', $.return_types)),
+        '$',
       ),
       // Legacy `name :: |params| ret:` spelling without the `@` marker.
       // The `::` is required here: `name |args|` is a pipe call.
@@ -167,7 +209,7 @@ module.exports = grammar({
         optional($.parameter_list),
         '|',
         optional(field('return_type', $.return_types)),
-        ':',
+        choice('do', ':'),
         field('body', $.block),
       ),
     )),
@@ -198,9 +240,16 @@ module.exports = grammar({
     ),
 
     return_types: $ => prec.left(seq(
-      $.type,
-      repeat(seq(',', $.type)),
+      $.return_type_item,
+      repeat(seq(',', $.return_type_item)),
     )),
+
+    // `N*Type` in a signature means N return slots of that type; the
+    // compiler expands it at parse time.
+    return_type_item: $ => choice(
+      $.type,
+      seq(field('count', $.number), '*', $.type),
+    ),
 
     // ------------------------------------------------------------------
     // Types
@@ -281,11 +330,13 @@ module.exports = grammar({
       ),
       // Shared-type fields: `(bname, state): string`, with either per-name
       // defaults `(x = 1, y = 2): int` or one scalar `(x, y): int = 0`.
+      // A `#` on an individual name makes that field static.
       seq(
         '(',
+        optional('#'),
         field('name', $.identifier),
         optional(seq('=', field('default', $.expression))),
-        repeat(seq(',', field('name', $.identifier), optional(seq('=', field('default', $.expression))))),
+        repeat(seq(',', optional('#'), field('name', $.identifier), optional(seq('=', field('default', $.expression))))),
         ')',
         ':',
         field('type', $.type),
@@ -505,10 +556,11 @@ module.exports = grammar({
       ),
     )),
 
-    // Tuple assignment / multiple return: `a, b := f()`, `a, b := (int, int) = f()`,
-    // and inferred tuple declarations `a, b: f()`.
+    // Tuple assignment / multiple return: `a, b := f()`,
+    // `(a, b):float, ok:bool := f()` (typed names and shared-type groups),
+    // and the deprecated positional type list `a, b :(int, int) = f()`.
     tuple_assignment: $ => prec.right(seq(
-      field('targets', $.identifier_list),
+      field('targets', choice($.tuple_target_list, $.tuple_group_target)),
       choice(
         seq(':=', optional(seq('(', optional($.type_list), ')', '=')), field('values', $.expression_list)),
         seq(':', optional(seq('(', optional($.type_list), ')')), '=', field('values', $.expression_list)),
@@ -525,6 +577,30 @@ module.exports = grammar({
     identifier_list: $ => seq(
       choice($.identifier, $.discard),
       repeat1(seq(',', choice($.identifier, $.discard))),
+    ),
+
+    // Tuple binding targets: plain names, per-name types, or a group of
+    // names sharing one type. `(a, b):float, ok:bool := f()`.
+    tuple_target_list: $ => seq(
+      $.tuple_target,
+      repeat1(seq(',', $.tuple_target)),
+    ),
+
+    tuple_target: $ => choice(
+      choice($.identifier, $.discard),
+      seq(choice($.identifier, $.discard), ':', $.type),
+      $.tuple_group_target,
+    ),
+
+    // A single shared-type group may bind several names on its own:
+    // `(a, b, c):float := f()`.
+    tuple_group_target: $ => seq(
+      '(',
+      choice($.identifier, $.discard),
+      repeat(seq(',', choice($.identifier, $.discard))),
+      ')',
+      ':',
+      $.type,
     ),
 
     expression_list: $ => prec.left(seq(
@@ -1098,12 +1174,15 @@ module.exports = grammar({
       field('type_name', $.identifier),
       '{',
       optional(seq(
-        $.object_pair,
-        repeat(seq(',', $.object_pair)),
+        choice($.object_pair, $.object_shorthand),
+        repeat(seq(',', choice($.object_pair, $.object_shorthand))),
         optional(','),
       )),
       '}',
     )),
+
+    // Field shorthand `V{x, y}` means `V{x: x, y: y}`.
+    object_shorthand: $ => field('name', $.identifier),
 
     object_pair: $ => seq(
       field('key', $.identifier),
@@ -1124,16 +1203,25 @@ module.exports = grammar({
       ')',
     ),
 
-    // Lambda: (a, b): a + b
-    lambda_expression: $ => seq(
-      '(',
-      optional(seq(
-        $.parameter,
-        repeat(seq(',', $.parameter)),
-      )),
-      ')',
-      ':',
-      field('body', $.expression),
+    // Lambda: (a, b) do a + b, or the deprecated (a, b): a + b.
+    // A single-parameter lambda is `x do x + 2`; the legacy `x: x + 2`
+    // spelling is covered by `named_argument` (highlighting is identical).
+    lambda_expression: $ => choice(
+      seq(
+        '(',
+        optional(seq(
+          $.parameter,
+          repeat(seq(',', $.parameter)),
+        )),
+        ')',
+        choice('do', ':'),
+        field('body', $.expression),
+      ),
+      seq(
+        field('parameter', $.identifier),
+        'do',
+        field('body', $.expression),
+      ),
     ),
 
     // ------------------------------------------------------------------

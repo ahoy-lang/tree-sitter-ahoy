@@ -1,6 +1,8 @@
 struct player:
   name: string
   age: int
+  #hand_size: int = 5
+  (#shared, local): int = 0
 $
 
 enum Suit:
@@ -8,11 +10,11 @@ enum Suit:
   diamonds
 $
 
-@ calculate_score |points:int| int:
+@ calculate_score |points:int| int do
   return points * 2
 $
 
-@ main ||:
+@ main || do
   p: player{name: "Alice", age: 30}
   print("Hello")
 $

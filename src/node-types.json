@@ -1783,7 +1783,7 @@
     "fields": {
       "body": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "block",
@@ -1993,25 +1993,6 @@
           }
         ]
       }
-    }
-  },
-  {
-    "type": "identifier_list",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "discard",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
     }
   },
   {
@@ -2475,6 +2456,16 @@
             "named": true
           }
         ]
+      },
+      "parameter": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
@@ -2912,6 +2903,22 @@
     }
   },
   {
+    "type": "object_shorthand",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "parameter",
     "named": true,
     "fields": {
@@ -3247,6 +3254,32 @@
     }
   },
   {
+    "type": "return_type_item",
+    "named": true,
+    "fields": {
+      "count": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "return_types",
     "named": true,
     "fields": {},
@@ -3255,7 +3288,7 @@
       "required": true,
       "types": [
         {
-          "type": "type",
+          "type": "return_type_item",
           "named": true
         }
       ]
@@ -3894,7 +3927,11 @@
         "required": true,
         "types": [
           {
-            "type": "identifier_list",
+            "type": "tuple_group_target",
+            "named": true
+          },
+          {
+            "type": "tuple_target_list",
             "named": true
           }
         ]
@@ -3926,6 +3963,71 @@
       "types": [
         {
           "type": "type_list",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tuple_group_target",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tuple_target",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "discard",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "tuple_group_target",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tuple_target_list",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "tuple_target",
           "named": true
         }
       ]
@@ -4010,6 +4112,10 @@
       "types": [
         {
           "type": "object_pair",
+          "named": true
+        },
+        {
+          "type": "object_shorthand",
           "named": true
         }
       ]
@@ -4379,11 +4485,11 @@
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "comment",

@@ -416,10 +416,13 @@ $
       (case_body
         (halt_statement))))
   (tuple_assignment
-    (identifier_list
-      (identifier)
-      (identifier)
-      (identifier))
+    (tuple_target_list
+      (tuple_target
+        (identifier))
+      (tuple_target
+        (identifier))
+      (tuple_target
+        (identifier)))
     (expression_list
       (expression
         (number))
@@ -437,10 +440,13 @@ $
             (number))))
       (case_body
         (tuple_assignment
-          (identifier_list
-            (identifier)
-            (identifier)
-            (identifier))
+          (tuple_target_list
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier)))
           (expression_list
             (expression
               (number))
@@ -455,10 +461,13 @@ $
             (number))))
       (case_body
         (tuple_assignment
-          (identifier_list
-            (identifier)
-            (identifier)
-            (identifier))
+          (tuple_target_list
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier)))
           (expression_list
             (expression
               (number))
@@ -470,10 +479,13 @@ $
       (discard)
       (case_body
         (tuple_assignment
-          (identifier_list
-            (identifier)
-            (identifier)
-            (identifier))
+          (tuple_target_list
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier))
+            (tuple_target
+              (identifier)))
           (expression_list
             (expression
               (number))
@@ -814,9 +826,11 @@ return left, right
           (expression
             (identifier))))))
   (tuple_assignment
-    (identifier_list
-      (identifier)
-      (identifier))
+    (tuple_target_list
+      (tuple_target
+        (identifier))
+      (tuple_target
+        (identifier)))
     (expression_list
       (expression
         (call_expression
@@ -827,9 +841,11 @@ return left, right
             (expression
               (identifier)))))))
   (tuple_assignment
-    (identifier_list
-      (identifier)
-      (identifier))
+    (tuple_target_list
+      (tuple_target
+        (identifier))
+      (tuple_target
+        (identifier)))
     (type_list
       (type
         (primitive_type))
@@ -978,3 +994,41 @@ $
                 (identifier))
               (expression
                 (identifier)))))))))
+
+================================================================================
+Grouped static struct fields
+================================================================================
+
+struct S:
+	(#total, #created): int = 0
+	(#label = "x", note): string
+	(#mixed, local): float = 1.0
+$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_declaration
+    (identifier)
+    (struct_body
+      (struct_field
+        (identifier)
+        (identifier)
+        (type
+          (primitive_type))
+        (expression
+          (number)))
+      (struct_field
+        (identifier)
+        (expression
+          (string))
+        (identifier)
+        (type
+          (primitive_type)))
+      (struct_field
+        (identifier)
+        (identifier)
+        (type
+          (primitive_type))
+        (expression
+          (number))))))
