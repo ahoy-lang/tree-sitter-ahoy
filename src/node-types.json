@@ -327,6 +327,10 @@
             "named": false
           },
           {
+            "type": "&",
+            "named": false
+          },
+          {
             "type": "*",
             "named": false
           },
@@ -351,6 +355,10 @@
             "named": false
           },
           {
+            "type": "<<",
+            "named": false
+          },
+          {
             "type": "<=",
             "named": false
           },
@@ -363,19 +371,11 @@
             "named": false
           },
           {
+            "type": ">>",
+            "named": false
+          },
+          {
             "type": "and",
-            "named": false
-          },
-          {
-            "type": "band",
-            "named": false
-          },
-          {
-            "type": "bor",
-            "named": false
-          },
-          {
-            "type": "bxor",
             "named": false
           },
           {
@@ -383,11 +383,11 @@
             "named": false
           },
           {
-            "type": "shl",
+            "type": "|",
             "named": false
           },
           {
-            "type": "shr",
+            "type": "~",
             "named": false
           }
         ]
@@ -4140,6 +4140,10 @@
         "required": true,
         "types": [
           {
+            "type": "!",
+            "named": false
+          },
+          {
             "type": "&",
             "named": false
           },
@@ -4149,10 +4153,6 @@
           },
           {
             "type": "^",
-            "named": false
-          },
-          {
-            "type": "bnot",
             "named": false
           },
           {
@@ -4308,6 +4308,10 @@
     }
   },
   {
+    "type": "!",
+    "named": false
+  },
+  {
     "type": "#",
     "named": false
   },
@@ -4400,6 +4404,10 @@
     "named": false
   },
   {
+    "type": "<<",
+    "named": false
+  },
+  {
     "type": "<=",
     "named": false
   },
@@ -4413,6 +4421,10 @@
   },
   {
     "type": ">=",
+    "named": false
+  },
+  {
+    "type": ">>",
     "named": false
   },
   {
@@ -4460,27 +4472,11 @@
     "named": false
   },
   {
-    "type": "band",
-    "named": false
-  },
-  {
-    "type": "bnot",
-    "named": false
-  },
-  {
     "type": "bool",
     "named": false
   },
   {
-    "type": "bor",
-    "named": false
-  },
-  {
     "type": "buffer",
-    "named": false
-  },
-  {
-    "type": "bxor",
     "named": false
   },
   {
@@ -4653,14 +4649,6 @@
     "named": false
   },
   {
-    "type": "shl",
-    "named": false
-  },
-  {
-    "type": "shr",
-    "named": false
-  },
-  {
     "type": "soa",
     "named": false
   },
@@ -4670,11 +4658,11 @@
   },
   {
     "type": "string",
-    "named": false
+    "named": true
   },
   {
     "type": "string",
-    "named": true
+    "named": false
   },
   {
     "type": "struct",
@@ -4738,6 +4726,10 @@
   },
   {
     "type": "}",
+    "named": false
+  },
+  {
+    "type": "~",
     "named": false
   }
 ]

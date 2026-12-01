@@ -11,8 +11,8 @@ word operators, typed constants or the paren cast form.*
 ## What this change fixes
 
 * **Keywords.** `loop until` / `loop while` (the compiler has all three:
-  `till`, `until`, `while`), `elif` (was `anif`), the word bitwise operators
-  (`band`, `bor`, `bxor`, `bnot`, `shl`, `shr`).
+  `till`, `until`, `while`), `elif` (was `anif`), and the word bitwise
+  operators (now symbols: `&`, `|`, `~`, `!`, `<<`, `>>`).
 * **Removed operators.** The word arithmetic/comparison operators are gone
   from the grammar; the compiler rejects them with "was removed; write `+`
   instead".

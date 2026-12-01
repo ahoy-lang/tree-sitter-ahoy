@@ -81,8 +81,9 @@ $
         (type
           (primitive_type))))
     (return_types
-      (type
-        (primitive_type)))
+      (return_type_item
+        (type
+          (primitive_type))))
     (block
       (if_statement
         (expression
@@ -127,8 +128,9 @@ $
         (type
           (primitive_type))))
     (return_types
-      (type
-        (identifier)))
+      (return_type_item
+        (type
+          (identifier))))
     (block
       (assignment
         (member_access
@@ -159,22 +161,23 @@ $
         (type
           (primitive_type))))
     (return_types
-      (type
-        (identifier)))
+      (return_type_item
+        (type
+          (identifier))))
     (block
       (return_statement
         (expression_list
           (expression
-            (identifier))))
-      (dict_literal
-        (object_pair
-          (identifier)
-          (expression
-            (identifier)))
-        (object_pair
-          (identifier)
-          (expression
-            (identifier)))))))
+            (typed_object_literal
+              (identifier)
+              (object_pair
+                (identifier)
+                (expression
+                  (identifier)))
+              (object_pair
+                (identifier)
+                (expression
+                  (identifier))))))))))
 
 ================================================================================
 Loops
@@ -316,13 +319,11 @@ $
       (identifier))
     (block
       (call_expression
-        (identifier)
         (argument_list
           (expression
             (string)))))
     (block
       (call_expression
-        (identifier)
         (argument_list
           (expression
             (string)))))))
@@ -600,7 +601,7 @@ x: not flag
 y: a is not b
 z: a is b, c
 p: 2 ** 3 ** 2
-bits: (value shl 2) bor 1
+bits: (value << 2) | 1
 negative: -value
 ref: &handler
 deref: ^ptr
@@ -724,18 +725,18 @@ cast: int(1.5) + float(3)
   (variable_declaration
     (identifier)
     (expression
-      (identifier)))
-  (dict_literal
-    (object_pair
-      (identifier)
-      (expression
-        (string)))
-    (object_pair
-      (identifier)
-      (expression
-        (unary_expression
+      (typed_object_literal
+        (identifier)
+        (object_pair
+          (identifier)
           (expression
-            (identifier))))))
+            (string)))
+        (object_pair
+          (identifier)
+          (expression
+            (unary_expression
+              (expression
+                (identifier))))))))
   (variable_declaration
     (identifier)
     (expression
@@ -885,6 +886,40 @@ x: 1 ? inline comment
   (comment))
 
 ================================================================================
+Block comments
+================================================================================
+
+@ f |x:int| do
+  /? first line
+     second line, with a ? inside ?/
+  print(x) /? inline note ?/ print(x)
+$
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_declaration
+    (identifier)
+    (parameter_list
+      (parameter
+        (identifier)
+        (type
+          (primitive_type))))
+    (comment)
+    (block
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier))))
+      (comment)
+      (call_expression
+        (identifier)
+        (argument_list
+          (expression
+            (identifier)))))))
+
+================================================================================
 F-strings
 ================================================================================
 
@@ -967,7 +1002,7 @@ e: f"call {f(x)} here"
 Grouped parameters
 ================================================================================
 
-@ f |(a, b: int)| int:
+@ f |(a, b): int| int do
   return a + b
 $
 
@@ -983,8 +1018,9 @@ $
         (type
           (primitive_type))))
     (return_types
-      (type
-        (primitive_type)))
+      (return_type_item
+        (type
+          (primitive_type))))
     (block
       (return_statement
         (expression_list

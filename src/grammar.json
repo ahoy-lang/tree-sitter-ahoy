@@ -43,6 +43,27 @@
                   "value": "[ \\t]*\\r?\\n"
                 }
               ]
+            },
+            {
+              "type": "PREC",
+              "value": 2,
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "/?"
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "[^?]*\\?+([^/?][^?]*\\?+)*"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "/"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -4553,7 +4574,7 @@
     },
     "match_expression": {
       "type": "PREC_LEFT",
-      "value": 6,
+      "value": 3,
       "content": {
         "type": "SEQ",
         "members": [
@@ -4673,39 +4694,6 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 3,
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "left",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "operator",
-                "content": {
-                  "type": "STRING",
-                  "value": "bor"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "right",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "PREC_LEFT",
           "value": 4,
           "content": {
             "type": "SEQ",
@@ -4723,7 +4711,7 @@
                 "name": "operator",
                 "content": {
                   "type": "STRING",
-                  "value": "bxor"
+                  "value": "|"
                 }
               },
               {
@@ -4756,7 +4744,7 @@
                 "name": "operator",
                 "content": {
                   "type": "STRING",
-                  "value": "band"
+                  "value": "~"
                 }
               },
               {
@@ -4772,7 +4760,40 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 7,
+          "value": 6,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "left",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "operator",
+                "content": {
+                  "type": "STRING",
+                  "value": "&"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "right",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "expression"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "PREC_LEFT",
+          "value": 3,
           "content": {
             "type": "SEQ",
             "members": [
@@ -4822,7 +4843,7 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 8,
+          "value": 7,
           "content": {
             "type": "SEQ",
             "members": [
@@ -4842,11 +4863,11 @@
                   "members": [
                     {
                       "type": "STRING",
-                      "value": "shl"
+                      "value": "<<"
                     },
                     {
                       "type": "STRING",
-                      "value": "shr"
+                      "value": ">>"
                     }
                   ]
                 }
@@ -4864,7 +4885,7 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 9,
+          "value": 8,
           "content": {
             "type": "SEQ",
             "members": [
@@ -4906,7 +4927,7 @@
         },
         {
           "type": "PREC_LEFT",
-          "value": 10,
+          "value": 9,
           "content": {
             "type": "SEQ",
             "members": [
@@ -4952,7 +4973,7 @@
         },
         {
           "type": "PREC_RIGHT",
-          "value": 11,
+          "value": 10,
           "content": {
             "type": "SEQ",
             "members": [
@@ -4987,7 +5008,7 @@
     },
     "unary_expression": {
       "type": "PREC_RIGHT",
-      "value": 12,
+      "value": 11,
       "content": {
         "type": "SEQ",
         "members": [
@@ -5015,7 +5036,7 @@
                 },
                 {
                   "type": "STRING",
-                  "value": "bnot"
+                  "value": "!"
                 }
               ]
             }

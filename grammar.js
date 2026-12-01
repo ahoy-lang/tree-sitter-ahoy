@@ -68,6 +68,10 @@ module.exports = grammar({
       // A lone `?` (banner separator) up to the end of the line. It must
       // consume the newline so `??` still lexes as the ternary operator.
       seq('?', /[ \t]*\r?\n/),
+      // Block comment: `/? ... ?/`. It may span lines and sit inline. The
+      // body pattern mirrors the C grammar's comment rule: a run of `?` is
+      // only the closer when it is immediately followed by `/`.
+      prec(2, seq('/?', /[^?]*\?+([^/?][^?]*\?+)*/, '/')),
     ))),
 
     // Program declaration (package name)
@@ -899,7 +903,7 @@ module.exports = grammar({
     )),
 
     // `x is A, B` / `x is not A, B` comparison-list sugar.
-    match_expression: $ => prec.left(6, seq(
+    match_expression: $ => prec.left(3, seq(
       field('left', $.expression),
       field('operator', choice('is', seq('is', 'not'))),
       field('right', $.expression_list),
@@ -920,47 +924,47 @@ module.exports = grammar({
         field('right', $.expression),
       )),
       // Bitwise OR / XOR / AND
-      prec.left(3, seq(
-        field('left', $.expression),
-        field('operator', 'bor'),
-        field('right', $.expression),
-      )),
       prec.left(4, seq(
         field('left', $.expression),
-        field('operator', 'bxor'),
+        field('operator', '|'),
         field('right', $.expression),
       )),
       prec.left(5, seq(
         field('left', $.expression),
-        field('operator', 'band'),
+        field('operator', '~'),
+        field('right', $.expression),
+      )),
+      prec.left(6, seq(
+        field('left', $.expression),
+        field('operator', '&'),
         field('right', $.expression),
       )),
       // Comparison
-      prec.left(7, seq(
+      prec.left(3, seq(
         field('left', $.expression),
         field('operator', choice('>', '<', '>=', '<=')),
         field('right', $.expression),
       )),
       // Shifts
-      prec.left(8, seq(
+      prec.left(7, seq(
         field('left', $.expression),
-        field('operator', choice('shl', 'shr')),
+        field('operator', choice('<<', '>>')),
         field('right', $.expression),
       )),
       // Addition/Subtraction
-      prec.left(9, seq(
+      prec.left(8, seq(
         field('left', $.expression),
         field('operator', choice('+', '-')),
         field('right', $.expression),
       )),
       // Multiplication/Division/Modulo
-      prec.left(10, seq(
+      prec.left(9, seq(
         field('left', $.expression),
         field('operator', choice('*', '/', '%')),
         field('right', $.expression),
       )),
       // Exponentiation (right associative)
-      prec.right(11, seq(
+      prec.right(10, seq(
         field('left', $.expression),
         field('operator', '**'),
         field('right', $.expression),
@@ -968,8 +972,8 @@ module.exports = grammar({
     ),
 
     // Unary expressions
-    unary_expression: $ => prec.right(12, seq(
-      field('operator', choice('not', '-', '&', '^', 'bnot')),
+    unary_expression: $ => prec.right(11, seq(
+      field('operator', choice('not', '-', '&', '^', '!')),
       field('operand', $.expression),
     )),
 
