@@ -1005,7 +1005,7 @@ module.exports = grammar({
     // Legacy pipe-call spelling: `print|"hi"|`, `f||`, `obj.method|arg|`.
     pipe_call_expression: $ => prec(15, seq(
       field('function', $.identifier),
-      '|',
+      token.immediate('|'),
       optional($.pipe_argument_list),
       '|',
     )),
