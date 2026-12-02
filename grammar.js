@@ -40,7 +40,7 @@ module.exports = grammar({
     [$.primitive_type, $.dict_type],
     [$.primitive_type, $.array_type],
     [$.case_body],
-    [$.if_statement, $.block],
+    [$.when_statement, $.block],
     [$._expression_statement, $.expression],
     [$._expression_statement, $._postfix_base],
     [$._expression_statement, $.expression, $._postfix_base],
@@ -103,9 +103,9 @@ module.exports = grammar({
       $.walrus_declaration,
       $.variable_declaration,
       $.assignment,
-      $.if_statement,
-      $.loop_statement,
       $.when_statement,
+      $.loop_statement,
+      $.compile_when_statement,
       $.guard_statement,
       $.return_statement,
       $.halt_statement,
@@ -615,12 +615,12 @@ module.exports = grammar({
     // ------------------------------------------------------------------
     // Control flow
     // ------------------------------------------------------------------
-    if_statement: $ => prec.right(choice(
+    when_statement: $ => prec.right(choice(
       // Empty then-arm spelling: `if C pass else B $` (desugars to
       // `if not C then B`). `pass` is contextual here, not a reserved word,
       // so a variable named `pass` still parses as a declaration elsewhere.
       seq(
-        'if',
+        'when',
         field('condition', $.expression),
         field('empty', $.identifier),
         optional(seq(
@@ -631,7 +631,7 @@ module.exports = grammar({
       ),
       // Shared terminator: one `$` closes the whole if/elif/else chain.
       seq(
-        'if',
+        'when',
         field('condition', $.expression),
         'then',
         field('consequence', repeat($._statement)),
@@ -650,7 +650,7 @@ module.exports = grammar({
       // Per-arm terminators: `then ... $ else ... $`, used for empty arms
       // and for code that closes every arm explicitly.
       seq(
-        'if',
+        'when',
         field('condition', $.expression),
         'then',
         field('consequence', $.block),
@@ -781,14 +781,24 @@ module.exports = grammar({
       ),
     ),
 
-    // When statement (compile-time conditional)
-    when_statement: $ => prec.right(seq(
+    // Compile-time conditional: `#when COND then ... #else ... $`
+    compile_when_statement: $ => prec.right(seq(
+      '#',
       'when',
       optional('not'),
       field('condition', $.expression),
       choice('then', 'do'),
       field('body', $.block),
+      repeat(seq(
+        '#',
+        'elif',
+        optional('not'),
+        field('elif_condition', $.expression),
+        choice('then', 'do'),
+        field('elif_body', $.block),
+      )),
       optional(seq(
+        '#',
         'else',
         field('alternative', $.block),
       )),

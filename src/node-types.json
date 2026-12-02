@@ -445,6 +445,10 @@
           "named": true
         },
         {
+          "type": "compile_when_statement",
+          "named": true
+        },
+        {
           "type": "constant_declaration",
           "named": true
         },
@@ -486,10 +490,6 @@
         },
         {
           "type": "halt_statement",
-          "named": true
-        },
-        {
-          "type": "if_statement",
           "named": true
         },
         {
@@ -820,6 +820,10 @@
           "named": true
         },
         {
+          "type": "compile_when_statement",
+          "named": true
+        },
+        {
           "type": "constant_declaration",
           "named": true
         },
@@ -869,10 +873,6 @@
         },
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "if_statement",
           "named": true
         },
         {
@@ -1071,6 +1071,62 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "compile_when_statement",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "elif_body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "elif_condition": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1996,428 +2052,6 @@
     }
   },
   {
-    "type": "if_statement",
-    "named": true,
-    "fields": {
-      "alternative": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "alias_declaration",
-            "named": true
-          },
-          {
-            "type": "array_access",
-            "named": true
-          },
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assert_statement",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "brace_member_access",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "constant_declaration",
-            "named": true
-          },
-          {
-            "type": "contract_declaration",
-            "named": true
-          },
-          {
-            "type": "defer_statement",
-            "named": true
-          },
-          {
-            "type": "dict_access",
-            "named": true
-          },
-          {
-            "type": "dict_literal",
-            "named": true
-          },
-          {
-            "type": "distinct_declaration",
-            "named": true
-          },
-          {
-            "type": "enum_declaration",
-            "named": true
-          },
-          {
-            "type": "function_declaration",
-            "named": true
-          },
-          {
-            "type": "grouped_local_declaration",
-            "named": true
-          },
-          {
-            "type": "guard_statement",
-            "named": true
-          },
-          {
-            "type": "halt_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "import_statement",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "loop_statement",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_access",
-            "named": true
-          },
-          {
-            "type": "method_call",
-            "named": true
-          },
-          {
-            "type": "next_statement",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_call_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_method_call",
-            "named": true
-          },
-          {
-            "type": "program_declaration",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "spawn_statement",
-            "named": true
-          },
-          {
-            "type": "static_declaration",
-            "named": true
-          },
-          {
-            "type": "static_member_access",
-            "named": true
-          },
-          {
-            "type": "struct_declaration",
-            "named": true
-          },
-          {
-            "type": "sum_declaration",
-            "named": true
-          },
-          {
-            "type": "switch_statement",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_assignment",
-            "named": true
-          },
-          {
-            "type": "typed_object_literal",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          },
-          {
-            "type": "unique_access",
-            "named": true
-          },
-          {
-            "type": "unsafe_statement",
-            "named": true
-          },
-          {
-            "type": "variable_declaration",
-            "named": true
-          },
-          {
-            "type": "walrus_declaration",
-            "named": true
-          },
-          {
-            "type": "when_statement",
-            "named": true
-          }
-        ]
-      },
-      "condition": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          }
-        ]
-      },
-      "consequence": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "alias_declaration",
-            "named": true
-          },
-          {
-            "type": "array_access",
-            "named": true
-          },
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "assert_statement",
-            "named": true
-          },
-          {
-            "type": "assignment",
-            "named": true
-          },
-          {
-            "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "brace_member_access",
-            "named": true
-          },
-          {
-            "type": "call_expression",
-            "named": true
-          },
-          {
-            "type": "constant_declaration",
-            "named": true
-          },
-          {
-            "type": "contract_declaration",
-            "named": true
-          },
-          {
-            "type": "defer_statement",
-            "named": true
-          },
-          {
-            "type": "dict_access",
-            "named": true
-          },
-          {
-            "type": "dict_literal",
-            "named": true
-          },
-          {
-            "type": "distinct_declaration",
-            "named": true
-          },
-          {
-            "type": "enum_declaration",
-            "named": true
-          },
-          {
-            "type": "function_declaration",
-            "named": true
-          },
-          {
-            "type": "grouped_local_declaration",
-            "named": true
-          },
-          {
-            "type": "guard_statement",
-            "named": true
-          },
-          {
-            "type": "halt_statement",
-            "named": true
-          },
-          {
-            "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "import_statement",
-            "named": true
-          },
-          {
-            "type": "lambda_expression",
-            "named": true
-          },
-          {
-            "type": "loop_statement",
-            "named": true
-          },
-          {
-            "type": "match_expression",
-            "named": true
-          },
-          {
-            "type": "member_access",
-            "named": true
-          },
-          {
-            "type": "method_call",
-            "named": true
-          },
-          {
-            "type": "next_statement",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_call_expression",
-            "named": true
-          },
-          {
-            "type": "pipe_method_call",
-            "named": true
-          },
-          {
-            "type": "program_declaration",
-            "named": true
-          },
-          {
-            "type": "return_statement",
-            "named": true
-          },
-          {
-            "type": "spawn_statement",
-            "named": true
-          },
-          {
-            "type": "static_declaration",
-            "named": true
-          },
-          {
-            "type": "static_member_access",
-            "named": true
-          },
-          {
-            "type": "struct_declaration",
-            "named": true
-          },
-          {
-            "type": "sum_declaration",
-            "named": true
-          },
-          {
-            "type": "switch_statement",
-            "named": true
-          },
-          {
-            "type": "ternary_expression",
-            "named": true
-          },
-          {
-            "type": "tuple_assignment",
-            "named": true
-          },
-          {
-            "type": "typed_object_literal",
-            "named": true
-          },
-          {
-            "type": "unary_expression",
-            "named": true
-          },
-          {
-            "type": "unique_access",
-            "named": true
-          },
-          {
-            "type": "unsafe_statement",
-            "named": true
-          },
-          {
-            "type": "variable_declaration",
-            "named": true
-          },
-          {
-            "type": "walrus_declaration",
-            "named": true
-          },
-          {
-            "type": "when_statement",
-            "named": true
-          }
-        ]
-      },
-      "empty": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "import_statement",
     "named": true,
     "fields": {
@@ -3336,6 +2970,10 @@
           "named": true
         },
         {
+          "type": "compile_when_statement",
+          "named": true
+        },
+        {
           "type": "constant_declaration",
           "named": true
         },
@@ -3377,10 +3015,6 @@
         },
         {
           "type": "halt_statement",
-          "named": true
-        },
-        {
-          "type": "if_statement",
           "named": true
         },
         {
@@ -4276,31 +3910,417 @@
     "named": true,
     "fields": {
       "alternative": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
-            "type": "block",
+            "type": "alias_declaration",
             "named": true
-          }
-        ]
-      },
-      "body": {
-        "multiple": false,
-        "required": true,
-        "types": [
+          },
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assert_statement",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
           {
             "type": "block",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "compile_when_statement",
+            "named": true
+          },
+          {
+            "type": "constant_declaration",
+            "named": true
+          },
+          {
+            "type": "contract_declaration",
+            "named": true
+          },
+          {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "distinct_declaration",
+            "named": true
+          },
+          {
+            "type": "enum_declaration",
+            "named": true
+          },
+          {
+            "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_local_declaration",
+            "named": true
+          },
+          {
+            "type": "guard_statement",
+            "named": true
+          },
+          {
+            "type": "halt_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "program_declaration",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "spawn_statement",
+            "named": true
+          },
+          {
+            "type": "static_declaration",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "struct_declaration",
+            "named": true
+          },
+          {
+            "type": "sum_declaration",
+            "named": true
+          },
+          {
+            "type": "switch_statement",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_assignment",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "unique_access",
+            "named": true
+          },
+          {
+            "type": "unsafe_statement",
+            "named": true
+          },
+          {
+            "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "walrus_declaration",
+            "named": true
+          },
+          {
+            "type": "when_statement",
             "named": true
           }
         ]
       },
       "condition": {
-        "multiple": false,
+        "multiple": true,
         "required": true,
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "alias_declaration",
+            "named": true
+          },
+          {
+            "type": "array_access",
+            "named": true
+          },
+          {
+            "type": "array_literal",
+            "named": true
+          },
+          {
+            "type": "assert_statement",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "brace_member_access",
+            "named": true
+          },
+          {
+            "type": "call_expression",
+            "named": true
+          },
+          {
+            "type": "compile_when_statement",
+            "named": true
+          },
+          {
+            "type": "constant_declaration",
+            "named": true
+          },
+          {
+            "type": "contract_declaration",
+            "named": true
+          },
+          {
+            "type": "defer_statement",
+            "named": true
+          },
+          {
+            "type": "dict_access",
+            "named": true
+          },
+          {
+            "type": "dict_literal",
+            "named": true
+          },
+          {
+            "type": "distinct_declaration",
+            "named": true
+          },
+          {
+            "type": "enum_declaration",
+            "named": true
+          },
+          {
+            "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_local_declaration",
+            "named": true
+          },
+          {
+            "type": "guard_statement",
+            "named": true
+          },
+          {
+            "type": "halt_statement",
+            "named": true
+          },
+          {
+            "type": "import_statement",
+            "named": true
+          },
+          {
+            "type": "lambda_expression",
+            "named": true
+          },
+          {
+            "type": "loop_statement",
+            "named": true
+          },
+          {
+            "type": "match_expression",
+            "named": true
+          },
+          {
+            "type": "member_access",
+            "named": true
+          },
+          {
+            "type": "method_call",
+            "named": true
+          },
+          {
+            "type": "next_statement",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_call_expression",
+            "named": true
+          },
+          {
+            "type": "pipe_method_call",
+            "named": true
+          },
+          {
+            "type": "program_declaration",
+            "named": true
+          },
+          {
+            "type": "return_statement",
+            "named": true
+          },
+          {
+            "type": "spawn_statement",
+            "named": true
+          },
+          {
+            "type": "static_declaration",
+            "named": true
+          },
+          {
+            "type": "static_member_access",
+            "named": true
+          },
+          {
+            "type": "struct_declaration",
+            "named": true
+          },
+          {
+            "type": "sum_declaration",
+            "named": true
+          },
+          {
+            "type": "switch_statement",
+            "named": true
+          },
+          {
+            "type": "ternary_expression",
+            "named": true
+          },
+          {
+            "type": "tuple_assignment",
+            "named": true
+          },
+          {
+            "type": "typed_object_literal",
+            "named": true
+          },
+          {
+            "type": "unary_expression",
+            "named": true
+          },
+          {
+            "type": "unique_access",
+            "named": true
+          },
+          {
+            "type": "unsafe_statement",
+            "named": true
+          },
+          {
+            "type": "variable_declaration",
+            "named": true
+          },
+          {
+            "type": "walrus_declaration",
+            "named": true
+          },
+          {
+            "type": "when_statement",
+            "named": true
+          }
+        ]
+      },
+      "empty": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -4481,11 +4501,11 @@
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "comment",
@@ -4577,10 +4597,6 @@
     "named": true
   },
   {
-    "type": "if",
-    "named": false
-  },
-  {
     "type": "import",
     "named": false
   },
@@ -4658,11 +4674,11 @@
   },
   {
     "type": "string",
-    "named": false
+    "named": true
   },
   {
     "type": "string",
-    "named": true
+    "named": false
   },
   {
     "type": "struct",

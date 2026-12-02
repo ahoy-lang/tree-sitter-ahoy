@@ -188,7 +188,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "if_statement"
+          "name": "when_statement"
         },
         {
           "type": "SYMBOL",
@@ -196,7 +196,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "when_statement"
+          "name": "compile_when_statement"
         },
         {
           "type": "SYMBOL",
@@ -3259,7 +3259,7 @@
         ]
       }
     },
-    "if_statement": {
+    "when_statement": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -3270,7 +3270,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "if"
+                "value": "when"
               },
               {
                 "type": "FIELD",
@@ -3327,7 +3327,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "if"
+                "value": "when"
               },
               {
                 "type": "FIELD",
@@ -3426,7 +3426,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "if"
+                "value": "when"
               },
               {
                 "type": "FIELD",
@@ -4093,12 +4093,16 @@
         }
       ]
     },
-    "when_statement": {
+    "compile_when_statement": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
         "type": "SEQ",
         "members": [
+          {
+            "type": "STRING",
+            "value": "#"
+          },
           {
             "type": "STRING",
             "value": "when"
@@ -4145,11 +4149,72 @@
             }
           },
           {
+            "type": "REPEAT",
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "#"
+                },
+                {
+                  "type": "STRING",
+                  "value": "elif"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "not"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "FIELD",
+                  "name": "elif_condition",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "then"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "do"
+                    }
+                  ]
+                },
+                {
+                  "type": "FIELD",
+                  "name": "elif_body",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "block"
+                  }
+                }
+              ]
+            }
+          },
+          {
             "type": "CHOICE",
             "members": [
               {
                 "type": "SEQ",
                 "members": [
+                  {
+                    "type": "STRING",
+                    "value": "#"
+                  },
                   {
                     "type": "STRING",
                     "value": "else"
@@ -6634,7 +6699,7 @@
       "case_body"
     ],
     [
-      "if_statement",
+      "when_statement",
       "block"
     ],
     [
