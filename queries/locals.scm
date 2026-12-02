@@ -4,7 +4,7 @@
   (if_statement)
   (loop_statement)
   (switch_statement)
-  (when_statement)
+  (compile_if_statement)
   (block)
 ] @scope
 

@@ -13,7 +13,6 @@
   "while"
   "until"
   "switch"
-  "#if"
   "import"
   "struct"
   "enum"
@@ -34,6 +33,9 @@
   "unsafe"
   "static"
 ] @keyword
+
+; Compile-time `#if` is two grammar tokens; highlight the phase marker
+(compile_if_statement "#" @preproc)
 
 ; Control flow statement keywords
 (halt_statement) @keyword

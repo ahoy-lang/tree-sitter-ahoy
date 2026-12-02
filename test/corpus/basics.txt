@@ -276,7 +276,6 @@ $
 guard count > 0 else return 0 $
 #if DEBUG then
 	ahoy("debug")
-$
 else
 	ahoy("release")
 $
@@ -317,16 +316,14 @@ $
   (compile_if_statement
     (expression
       (identifier))
-    (block
-      (call_expression
-        (argument_list
-          (expression
-            (string)))))
-    (block
-      (call_expression
-        (argument_list
-          (expression
-            (string)))))))
+    (call_expression
+      (argument_list
+        (expression
+          (string))))
+    (call_expression
+      (argument_list
+        (expression
+          (string))))))
 
 ================================================================================
 Switch statements

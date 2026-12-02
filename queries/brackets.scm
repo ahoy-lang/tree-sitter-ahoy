@@ -10,7 +10,7 @@
 (if_statement "if" @open "$" @close)
 (loop_statement "loop" @open (block "$" @close))
 (switch_statement "switch" @open "$" @close)
-(when_statement "when" @open (block "$" @close))
+(compile_if_statement "#" @open "$" @close)
 (function_declaration "@" @open (block "$" @close))
 (unsafe_statement "unsafe" @open (block "$" @close))
 

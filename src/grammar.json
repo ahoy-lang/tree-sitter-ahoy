@@ -4128,24 +4128,18 @@
             }
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "then"
-              },
-              {
-                "type": "STRING",
-                "value": "do"
-              }
-            ]
+            "type": "STRING",
+            "value": "then"
           },
           {
             "type": "FIELD",
-            "name": "body",
+            "name": "consequence",
             "content": {
-              "type": "SYMBOL",
-              "name": "block"
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_statement"
+              }
             }
           },
           {
@@ -4178,24 +4172,18 @@
                   }
                 },
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": "then"
-                    },
-                    {
-                      "type": "STRING",
-                      "value": "do"
-                    }
-                  ]
+                  "type": "STRING",
+                  "value": "then"
                 },
                 {
                   "type": "FIELD",
-                  "name": "elif_body",
+                  "name": "elif_consequence",
                   "content": {
-                    "type": "SYMBOL",
-                    "name": "block"
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_statement"
+                    }
                   }
                 }
               ]
@@ -4215,8 +4203,11 @@
                     "type": "FIELD",
                     "name": "alternative",
                     "content": {
-                      "type": "SYMBOL",
-                      "name": "block"
+                      "type": "REPEAT",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_statement"
+                      }
                     }
                   }
                 ]
@@ -4225,6 +4216,10 @@
                 "type": "BLANK"
               }
             ]
+          },
+          {
+            "type": "STRING",
+            "value": "$"
           }
         ]
       }

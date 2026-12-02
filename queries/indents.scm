@@ -9,7 +9,7 @@
   (struct_declaration)
   (sum_declaration)
   (contract_declaration)
-  (when_statement)
+  (compile_if_statement)
 ] @indent
 
 ; Dedent on '$' keyword (block terminator)

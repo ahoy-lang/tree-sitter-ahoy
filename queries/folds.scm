@@ -12,6 +12,6 @@
   (sum_variants)
   (contract_declaration)
   (contract_methods)
-  (when_statement)
+  (compile_if_statement)
   (block)
 ] @fold

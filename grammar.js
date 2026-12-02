@@ -781,25 +781,27 @@ module.exports = grammar({
       ),
     ),
 
-    // Compile-time conditional: `#if COND then ... elif COND then ... else ... $`
+    // Compile-time conditional: `#if COND then ... elif COND then ... else ... $`.
+    // One `$` closes the whole chain, exactly as in the compiler's parser.
     compile_if_statement: $ => prec.right(seq(
       '#',
       'if',
       optional('not'),
       field('condition', $.expression),
-      choice('then', 'do'),
-      field('body', $.block),
+      'then',
+      field('consequence', repeat($._statement)),
       repeat(seq(
         'elif',
         optional('not'),
         field('elif_condition', $.expression),
-        choice('then', 'do'),
-        field('elif_body', $.block),
+        'then',
+        field('elif_consequence', repeat($._statement)),
       )),
       optional(seq(
         'else',
-        field('alternative', $.block),
+        field('alternative', repeat($._statement)),
       )),
+      '$',
     )),
 
     // guard condition else <diverging statement> $
