@@ -4,7 +4,7 @@
 
 ; Keywords
 [
-  "when"
+  "if"
   "then"
   "elif"
   "else"
@@ -13,9 +13,7 @@
   "while"
   "until"
   "switch"
-  "#when"
-  "#elif"
-  "#else"
+  "#if"
   "import"
   "struct"
   "enum"

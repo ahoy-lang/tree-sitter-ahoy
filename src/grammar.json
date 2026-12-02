@@ -188,7 +188,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "when_statement"
+          "name": "if_statement"
         },
         {
           "type": "SYMBOL",
@@ -196,7 +196,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "compile_when_statement"
+          "name": "compile_if_statement"
         },
         {
           "type": "SYMBOL",
@@ -3259,7 +3259,7 @@
         ]
       }
     },
-    "when_statement": {
+    "if_statement": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -3270,7 +3270,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "when"
+                "value": "if"
               },
               {
                 "type": "FIELD",
@@ -3327,7 +3327,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "when"
+                "value": "if"
               },
               {
                 "type": "FIELD",
@@ -3426,7 +3426,7 @@
             "members": [
               {
                 "type": "STRING",
-                "value": "when"
+                "value": "if"
               },
               {
                 "type": "FIELD",
@@ -4093,7 +4093,7 @@
         }
       ]
     },
-    "compile_when_statement": {
+    "compile_if_statement": {
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
@@ -4105,7 +4105,7 @@
           },
           {
             "type": "STRING",
-            "value": "when"
+            "value": "if"
           },
           {
             "type": "CHOICE",
@@ -4153,10 +4153,6 @@
             "content": {
               "type": "SEQ",
               "members": [
-                {
-                  "type": "STRING",
-                  "value": "#"
-                },
                 {
                   "type": "STRING",
                   "value": "elif"
@@ -4211,10 +4207,6 @@
               {
                 "type": "SEQ",
                 "members": [
-                  {
-                    "type": "STRING",
-                    "value": "#"
-                  },
                   {
                     "type": "STRING",
                     "value": "else"
@@ -6699,7 +6691,7 @@
       "case_body"
     ],
     [
-      "when_statement",
+      "if_statement",
       "block"
     ],
     [
