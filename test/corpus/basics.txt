@@ -1065,3 +1065,35 @@ $
           (primitive_type))
         (expression
           (number))))))
+
+================================================================================
+Grouped constants
+================================================================================
+
+(A = 1, B, C = 3)::int = 2
+(E = 1.5, F = 2.5)::float
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (grouped_constant_declaration
+    name: (identifier)
+    value: (expression
+      (number))
+    name: (identifier)
+    name: (identifier)
+    value: (expression
+      (number))
+    type: (type
+      (primitive_type))
+    value: (expression
+      (number)))
+  (grouped_constant_declaration
+    name: (identifier)
+    value: (expression
+      (number))
+    name: (identifier)
+    value: (expression
+      (number))
+    type: (type
+      (primitive_type))))

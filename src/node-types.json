@@ -481,6 +481,10 @@
           "named": true
         },
         {
+          "type": "grouped_constant_declaration",
+          "named": true
+        },
+        {
           "type": "grouped_local_declaration",
           "named": true
         },
@@ -860,6 +864,10 @@
           "named": true
         },
         {
+          "type": "grouped_constant_declaration",
+          "named": true
+        },
+        {
           "type": "grouped_local_declaration",
           "named": true
         },
@@ -1150,6 +1158,10 @@
             "named": true
           },
           {
+            "type": "grouped_constant_declaration",
+            "named": true
+          },
+          {
             "type": "grouped_local_declaration",
             "named": true
           },
@@ -1354,6 +1366,10 @@
             "named": true
           },
           {
+            "type": "grouped_constant_declaration",
+            "named": true
+          },
+          {
             "type": "grouped_local_declaration",
             "named": true
           },
@@ -1555,6 +1571,10 @@
           },
           {
             "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_constant_declaration",
             "named": true
           },
           {
@@ -2506,6 +2526,42 @@
     }
   },
   {
+    "type": "grouped_constant_declaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "grouped_local_declaration",
     "named": true,
     "fields": {
@@ -2681,6 +2737,10 @@
           },
           {
             "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_constant_declaration",
             "named": true
           },
           {
@@ -2889,6 +2949,10 @@
           },
           {
             "type": "function_declaration",
+            "named": true
+          },
+          {
+            "type": "grouped_constant_declaration",
             "named": true
           },
           {
@@ -3980,6 +4044,10 @@
           "named": true
         },
         {
+          "type": "grouped_constant_declaration",
+          "named": true
+        },
+        {
           "type": "grouped_local_declaration",
           "named": true
         },
@@ -5053,11 +5121,11 @@
   },
   {
     "type": "char",
-    "named": false
+    "named": true
   },
   {
     "type": "char",
-    "named": true
+    "named": false
   },
   {
     "type": "comment",

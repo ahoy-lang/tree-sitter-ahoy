@@ -121,6 +121,9 @@
 (constant_declaration
   name: (identifier) @constant)
 
+(grouped_constant_declaration
+  name: (identifier) @constant)
+
 (alias_declaration
   name: (identifier) @type)
 

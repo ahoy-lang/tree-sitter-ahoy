@@ -46,6 +46,12 @@
   "::" @context
   type: (type)? @context) @item
 
+; Grouped constants: every name shares one type.
+(grouped_constant_declaration
+  name: (identifier) @name
+  "::" @context
+  type: (type) @context) @item
+
 ; Alias and distinct declarations
 (alias_declaration
   name: (identifier) @name

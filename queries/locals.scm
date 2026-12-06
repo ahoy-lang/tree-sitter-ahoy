@@ -36,6 +36,9 @@
 (constant_declaration
   name: (identifier) @definition.constant)
 
+(grouped_constant_declaration
+  name: (identifier) @definition.constant)
+
 (parameter
   name: (identifier) @definition.parameter)
 

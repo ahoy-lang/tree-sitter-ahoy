@@ -14,6 +14,9 @@
 (constant_declaration
   name: (identifier) @name) @definition.constant
 
+(grouped_constant_declaration
+  name: (identifier) @name) @definition.constant
+
 ; Variables (top-level)
 (variable_declaration
   name: (identifier) @name) @definition.variable

@@ -36,6 +36,10 @@ module.exports = grammar({
     [$.grouped_local_declaration, $.tuple_group_target],
     [$.parameter, $.grouped_local_declaration, $.tuple_group_target],
     [$.parameter, $.grouped_local_declaration, $.tuple_group_target, $.expression],
+    [$.parameter, $.grouped_constant_declaration, $.grouped_local_declaration],
+    [$.grouped_constant_declaration, $.grouped_local_declaration, $.tuple_group_target],
+    [$.parameter, $.grouped_constant_declaration, $.grouped_local_declaration, $.tuple_group_target],
+    [$.parameter, $.grouped_constant_declaration, $.grouped_local_declaration, $.tuple_group_target, $.expression],
     [$.parameter, $.grouped_local_declaration],
     [$.primitive_type, $.dict_type],
     [$.primitive_type, $.array_type],
@@ -92,6 +96,7 @@ module.exports = grammar({
       $.import_statement,
       $.function_declaration,
       $.constant_declaration,
+      $.grouped_constant_declaration,
       $.enum_declaration,
       $.sum_declaration,
       $.struct_declaration,
@@ -497,6 +502,19 @@ module.exports = grammar({
       '::',
       optional(seq(field('type', $.type), '=')),
       field('value', $.expression),
+    )),
+
+    // Grouped constants: `(A = 1, B, C = 3)::int = 2`.
+    // A bare name takes the group scalar; an explicit value overrides it.
+    grouped_constant_declaration: $ => prec.right(seq(
+      '(',
+      field('name', $.identifier),
+      optional(seq('=', field('value', $.expression))),
+      repeat(seq(',', field('name', $.identifier), optional(seq('=', field('value', $.expression))))),
+      ')',
+      '::',
+      field('type', $.type),
+      optional(seq('=', field('value', $.expression))),
     )),
 
     // Variable declaration: `x: Type = value` or inferred `x: value`.
