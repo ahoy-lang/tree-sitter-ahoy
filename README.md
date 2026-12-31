@@ -131,7 +131,7 @@ tree-sitter-ahoy/
 ## Releases
 
 Tags use the shared Ahoy dev scheme (`dev-YYYY-MM`, with `a`/`b` suffixes for
-same-month fixes). `dev-2026-12` is the current release.
+same-month fixes). `dev-2027-01` is the current release.
 
 ## Contributing
 
